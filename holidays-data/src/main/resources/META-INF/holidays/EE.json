@@ -13,7 +13,7 @@
         { "name": "Võidupüha",                 "rule": { "fixed": "06-23" } },
         { "name": "Jaanipäev",                 "rule": { "fixed": "06-24" } },
         { "name": "Taasiseseisvumispäev",      "rule": { "fixed": "08-20" } },
-        { "name": "Jõululaupäev",              "rule": { "fixed": "12-24" } },
+        { "name": "Jõululaupäev",              "rule": { "fixed": "12-24" }, "from": 2005 },
         { "name": "Esimene jõulupüha",         "rule": { "fixed": "12-25" } },
         { "name": "Teine jõulupüha",           "rule": { "fixed": "12-26" } }
       ]
