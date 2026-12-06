@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.DayOfWeek;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -12,7 +13,9 @@ import org.junit.jupiter.api.Test;
 /**
  * Ireland's public holidays under the Second Schedule to the Organisation of
  * Working Time Act 1997, with the February holiday (St. Brigid's Day) that
- * S.I. No. 50 of 2022 prescribed from 2023. The 2026 dates are the ones the
+ * S.I. No. 50 of 2022 prescribed from 2023: the first Monday of February, or
+ * 1 February when that is a Friday. The JSON format has no rule for that, so
+ * the pack lists the Friday years up to 2041. The 2026 dates are the ones the
  * Workplace Relations Commission lists; 2025 and 2027 are derived from the
  * Schedule. The law does not move a public holiday that falls on a weekend:
  * the day stays where it is and the employee is owed another benefit, so
@@ -61,5 +64,31 @@ class IrelandPublicHolidaysTest {
 
         assertFalse(ireland.isHoliday(d(2022, 2, 7)));
         assertTrue(ireland.isHoliday(d(2023, 2, 6)));
+    }
+
+    // S.I. No. 50 of 2022, regulation 5: 1 February itself in a year when it falls on a Friday
+    @Test
+    void stBrigidsDayIsTheFirstOfFebruaryWhenThatIsAFriday() {
+        var ireland = Observed.calendar("IE");
+
+        assertEquals(DayOfWeek.FRIDAY, d(2030, 2, 1).getDayOfWeek());
+        assertEquals("St. Brigid's Day", ireland.holidayOn(d(2030, 2, 1)).orElseThrow().name());
+        assertFalse(ireland.isHoliday(d(2030, 2, 4)));
+        assertTrue(ireland.isHoliday(d(2036, 2, 1)));
+        assertFalse(ireland.isHoliday(d(2036, 2, 4)));
+        assertTrue(ireland.isHoliday(d(2029, 2, 5)));
+        assertTrue(ireland.isHoliday(d(2031, 2, 3)));
+    }
+
+    // S.I. No. 419 of 2001 and S.I. No. 50 of 2022, regulation 3: a public holiday in that year only
+    @Test
+    void theOnceOffPublicHolidaysOf2001And2022() {
+        var ireland = Observed.calendar("IE");
+
+        assertEquals("National Day of Mourning", ireland.holidayOn(d(2001, 9, 14)).orElseThrow().name());
+        assertFalse(ireland.isHoliday(d(2002, 9, 14)));
+        assertFalse(ireland.isHoliday(d(2011, 9, 14)));
+        assertTrue(ireland.isHoliday(d(2022, 3, 18)));
+        assertFalse(ireland.isHoliday(d(2023, 3, 18)));
     }
 }
