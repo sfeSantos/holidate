@@ -26,6 +26,10 @@ import io.github.sfesantos.holidays.HolidayType;
  * wrong as dated one-offs: 17 August and 12 October in 2025, 20 November in
  * 2025 to 2027. The lists below are the official ones without the days that
  * bind one religious community only.
+ *
+ * <p>The years before 2025 follow the laws of their time: Ley 23.555,
+ * Ley 24.445 and Ley 26.416 until 2010, Decreto 1584/2010 from 2011 to 2016,
+ * and the decrees that moved or added a holiday for one year.
  */
 class ArgentinaHolidaysTest {
 
@@ -100,5 +104,136 @@ class ArgentinaHolidaysTest {
         assertFalse(argentina.isBusinessDay(d(2026, 11, 9)));
         assertFalse(argentina.isHoliday(d(2025, 11, 9)));
         assertFalse(argentina.isHoliday(d(2027, 11, 9)));
+    }
+
+    // Decreto 1584/2010 restored carnival from 2011, Ley 26.085 made 24 March a holiday in 2006
+    @Test
+    void carnivalAndMemoryDayStartWithTheirLaws() {
+        var argentina = Observed.calendar("AR");
+
+        assertTrue(argentina.isBusinessDay(d(2010, 2, 15)));
+        assertTrue(argentina.isBusinessDay(d(2010, 2, 16)));
+        assertFalse(argentina.isBusinessDay(d(2011, 3, 7)));
+        assertFalse(argentina.isBusinessDay(d(2011, 3, 8)));
+        assertTrue(argentina.isBusinessDay(d(2005, 3, 24)));
+        assertFalse(argentina.isBusinessDay(d(2006, 3, 24)));
+    }
+
+    // Ley 25.370 replaced 10 June with 2 April from 2001, movable under Ley 23.555 until
+    // Ley 26.110 fixed it in 2006; Decreto 297/2020 art. 7 moved it to 31 March in 2020
+    @Test
+    void malvinasDayFollowsItsLaws() {
+        var argentina = Observed.calendar("AR");
+
+        assertTrue(argentina.isHoliday(d(2000, 6, 10)));
+        assertFalse(argentina.isHoliday(d(2000, 4, 2)));
+        assertFalse(argentina.isHoliday(d(2001, 6, 10)));
+        assertFalse(argentina.isBusinessDay(d(2001, 4, 2)));
+        assertFalse(argentina.isBusinessDay(d(2002, 4, 1)));
+        assertFalse(argentina.isBusinessDay(d(2003, 3, 31)));
+        assertFalse(argentina.isBusinessDay(d(2004, 4, 5)));
+        assertTrue(argentina.isBusinessDay(d(2004, 4, 2)));
+        assertFalse(argentina.isBusinessDay(d(2007, 4, 2)));
+        assertFalse(argentina.isBusinessDay(d(2020, 3, 31)));
+        assertTrue(argentina.isBusinessDay(d(2020, 4, 2)));
+        assertFalse(argentina.isBusinessDay(d(2021, 4, 2)));
+    }
+
+    // Ley 24.445 art. 4: third Monday of June and of August; Decreto 1584/2010 fixed
+    // 20 June from 2011; Decreto 521/2011 moved San Martín to 22 August in 2011
+    @Test
+    void belgranoAndSanMartinWereThirdMondays() {
+        var argentina = Observed.calendar("AR");
+
+        assertFalse(argentina.isBusinessDay(d(2008, 6, 16)));
+        assertTrue(argentina.isBusinessDay(d(2008, 6, 20)));
+        assertFalse(argentina.isBusinessDay(d(2011, 6, 20)));
+        assertFalse(argentina.isBusinessDay(d(2008, 8, 18)));
+        assertTrue(argentina.isBusinessDay(d(2011, 8, 15)));
+        assertFalse(argentina.isBusinessDay(d(2011, 8, 22)));
+        assertFalse(argentina.isBusinessDay(d(2016, 8, 15)));
+        assertFalse(argentina.isBusinessDay(d(2017, 8, 21)));
+        assertTrue(argentina.isHoliday(d(2019, 8, 17)));
+        assertTrue(argentina.isBusinessDay(d(2019, 8, 19)));
+    }
+
+    // Ley 27.258 created the holiday in 2016; the 2022 calendar kept it on Friday 17 June
+    @Test
+    void guemesStartsIn2016() {
+        var argentina = Observed.calendar("AR");
+
+        assertTrue(argentina.isBusinessDay(d(2015, 6, 15)));
+        assertTrue(argentina.isBusinessDay(d(2015, 6, 17)));
+        assertFalse(argentina.isBusinessDay(d(2016, 6, 17)));
+        assertTrue(argentina.isHoliday(d(2017, 6, 17)));
+        assertTrue(argentina.isBusinessDay(d(2017, 6, 19)));
+        assertFalse(argentina.isBusinessDay(d(2020, 6, 15)));
+        assertFalse(argentina.isBusinessDay(d(2022, 6, 17)));
+    }
+
+    // Ley 23.555 and Ley 26.416 until 2010, with the one-off moves of Decreto 750/2001,
+    // 1932/2002 and 810/2003; second Monday under Decreto 1584/2010; Ley 27.399 from 2017
+    @Test
+    void twelfthOfOctoberThroughItsRules() {
+        var argentina = Observed.calendar("AR");
+
+        assertFalse(argentina.isBusinessDay(d(2000, 10, 16)));
+        assertFalse(argentina.isBusinessDay(d(2001, 10, 8)));
+        assertTrue(argentina.isBusinessDay(d(2001, 10, 15)));
+        assertFalse(argentina.isBusinessDay(d(2002, 10, 14)));
+        assertFalse(argentina.isBusinessDay(d(2003, 10, 13)));
+        assertFalse(argentina.isBusinessDay(d(2008, 10, 13)));
+        assertFalse(argentina.isBusinessDay(d(2010, 10, 11)));
+        assertFalse(argentina.isBusinessDay(d(2012, 10, 8)));
+        assertFalse(argentina.isBusinessDay(d(2017, 10, 16)));
+        assertTrue(argentina.isHoliday(d(2024, 10, 12)));
+    }
+
+    // Decreto 1584/2010: fourth Monday of November from 2010; Decreto 2226/2015 moved
+    // it to Friday 27 November in 2015
+    @Test
+    void sovereigntyDayStartsIn2010() {
+        var argentina = Observed.calendar("AR");
+
+        assertTrue(argentina.isBusinessDay(d(2009, 11, 23)));
+        assertFalse(argentina.isBusinessDay(d(2010, 11, 22)));
+        assertFalse(argentina.isBusinessDay(d(2014, 11, 24)));
+        assertTrue(argentina.isBusinessDay(d(2015, 11, 23)));
+        assertFalse(argentina.isBusinessDay(d(2015, 11, 27)));
+        assertFalse(argentina.isBusinessDay(d(2019, 11, 18)));
+        assertTrue(argentina.isHoliday(d(2021, 11, 20)));
+    }
+
+    // Decreto 615/2010, Decreto 67/2010, Ley 26.721, Ley 26.763, Ley 26.840, Ley 26.837,
+    // Decreto 42/2022 and Decreto 842/2022
+    @Test
+    void oneOffNationalHolidays() {
+        var argentina = Observed.calendar("AR");
+
+        assertFalse(argentina.isBusinessDay(d(2010, 5, 24)));
+        assertFalse(argentina.isBusinessDay(d(2010, 10, 27)));
+        assertFalse(argentina.isBusinessDay(d(2012, 2, 27)));
+        assertFalse(argentina.isBusinessDay(d(2012, 9, 24)));
+        assertFalse(argentina.isBusinessDay(d(2013, 1, 31)));
+        assertFalse(argentina.isBusinessDay(d(2013, 2, 20)));
+        assertFalse(argentina.isBusinessDay(d(2022, 5, 18)));
+        assertFalse(argentina.isBusinessDay(d(2022, 12, 20)));
+        assertTrue(argentina.isBusinessDay(d(2011, 5, 24)));
+        assertTrue(argentina.isBusinessDay(d(2023, 12, 20)));
+    }
+
+    // "Feriados con fines turísticos" of Decreto 1585/2010, 1768/2013, 717/2019, 947/2020,
+    // 789/2021, 764/2022 and 106/2023; Decreto 923/2017 made 2018 and 2019 "días no laborables"
+    @Test
+    void tourismDaysAreHolidaysOrNonWorkingDaysAsTheirDecreeSays() {
+        var argentina = Observed.calendar("AR");
+
+        assertFalse(argentina.isBusinessDay(d(2011, 3, 25)));
+        assertFalse(argentina.isBusinessDay(d(2013, 6, 21)));
+        assertFalse(argentina.isBusinessDay(d(2016, 12, 9)));
+        assertFalse(argentina.isBusinessDay(d(2020, 7, 10)));
+        assertFalse(argentina.isBusinessDay(d(2024, 10, 11)));
+        assertEquals(HolidayType.OBSERVANCE, argentina.holidayOn(d(2018, 12, 24)).orElseThrow().type());
+        assertTrue(argentina.isBusinessDay(d(2019, 8, 19)));
     }
 }
