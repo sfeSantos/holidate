@@ -10,9 +10,11 @@ import org.junit.jupiter.api.Test;
 /**
  * Spain's national holidays as the BOE publishes them each October:
  * Resolución de 23 de octubre de 2024 (2025), de 10 de octubre de 2025
- * (2026) and de 8 de octubre de 2026 (2027). The national list keeps a
- * holiday on its date even when it falls on a Sunday; moving it is up to
- * each autonomous community.
+ * (2026) and de 8 de octubre de 2026 (2027). The BOE annex leaves out a
+ * national holiday that falls on a Sunday and lists the Monday rest for the
+ * autonomous communities that take it. {@code ES} keeps the holiday on its
+ * date from art. 45.1 of Real Decreto 2001/1983; the Monday belongs to the
+ * regional layers.
  */
 class BoeNationalHolidaysTest {
 
