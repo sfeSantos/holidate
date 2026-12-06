@@ -17,7 +17,9 @@ import org.junit.jupiter.api.Test;
  * they fall from Tuesday to Thursday and to the Monday after on a Friday
  * (section 3(3)). The 2027 notice also moves Labour Day from Saturday 1 May
  * to Monday 3 May. 12 March 2025 was a holiday by notice under section 9,
- * for the general election.
+ * for the general election. The notices for 2020 to 2024 give the history:
+ * Commonwealth Day until 2021, no October holiday in 2021, and the one-off
+ * moves of Boxing Day 2020, Emancipation Day 2023 and Labour Day 2024.
  */
 class BelizeHolidaysTest {
 
@@ -81,6 +83,77 @@ class BelizeHolidaysTest {
         assertFalse(belize.isHoliday(d(2020, 1, 15)));
         assertTrue(belize.isHoliday(d(2021, 1, 15)));
         assertFalse(belize.isHoliday(d(2019, 8, 1)));
-        assertTrue(belize.isHoliday(d(2023, 8, 1)));
+        assertTrue(belize.isHoliday(d(2021, 8, 2)));
+        assertTrue(belize.isHoliday(d(2024, 8, 1)));
+    }
+
+    // The notice for 2023 (18 October 2022) gives Monday 31 July, in lieu of
+    // Tuesday 1 August. The notices for 2024 and 2025 keep 1 August.
+    @Test
+    void emancipationDayMovedToMondayIn2023Only() {
+        var belize = Observed.calendar("BZ");
+
+        assertTrue(belize.isHoliday(d(2023, 7, 31)));
+        assertFalse(belize.isHoliday(d(2023, 8, 1)));
+        assertTrue(belize.isHoliday(d(2025, 8, 1)));
+    }
+
+    // The notices for 2020 to 2024: Labour Day stayed on Saturday 1 May 2021
+    // and went to Monday 29 April 2024, in lieu of Wednesday 1 May.
+    @Test
+    void labourDayBefore2025() {
+        var belize = Observed.calendar("BZ");
+
+        assertTrue(belize.isHoliday(d(2021, 5, 1)));
+        assertFalse(belize.isHoliday(d(2021, 5, 3)));
+        assertTrue(belize.isHoliday(d(2022, 5, 2)));
+        assertTrue(belize.isHoliday(d(2024, 4, 29)));
+        assertFalse(belize.isHoliday(d(2024, 5, 1)));
+    }
+
+    // Sovereign's Day or Commonwealth Day, 24 May, is in the notices for 2020
+    // (Monday 25 May, in lieu of Sunday) and 2021, and gone from 2022.
+    @Test
+    void commonwealthDayEndsIn2021() {
+        var belize = Observed.calendar("BZ");
+
+        assertTrue(belize.isHoliday(d(2020, 5, 25)));
+        assertTrue(belize.isHoliday(d(2021, 5, 24)));
+        assertFalse(belize.isHoliday(d(2022, 5, 23)));
+        assertFalse(belize.isHoliday(d(2022, 5, 24)));
+    }
+
+    // The notice for 2021 (PR328, 10 June 2021) has no October holiday: Pan
+    // American Day ends in 2020 and the renamed day starts in 2022.
+    @Test
+    void noOctoberHolidayIn2021() {
+        var belize = Observed.calendar("BZ");
+
+        assertTrue(belize.isHoliday(d(2020, 10, 12)));
+        assertFalse(belize.isHoliday(d(2021, 10, 11)));
+        assertFalse(belize.isHoliday(d(2021, 10, 12)));
+        assertTrue(belize.isHoliday(d(2022, 10, 10)));
+        assertTrue(belize.isHoliday(d(2024, 10, 14)));
+    }
+
+    // The notice for 2020 gives Monday 28 December as Boxing Day, in lieu of
+    // Saturday 26 December. The notice for 2026 keeps the Saturday.
+    @Test
+    void boxingDayMovedToMondayIn2020() {
+        var belize = Observed.calendar("BZ");
+
+        assertTrue(belize.isHoliday(d(2020, 12, 28)));
+        assertFalse(belize.isHoliday(d(2020, 12, 26)));
+        assertTrue(belize.isHoliday(d(2026, 12, 26)));
+    }
+
+    // Cabinet Brief of 15 September 2022: a public and bank holiday for the
+    // state funeral of Queen Elizabeth II.
+    @Test
+    void stateFuneralIsAHolidayIn2022Only() {
+        var belize = Observed.calendar("BZ");
+
+        assertTrue(belize.isHoliday(d(2022, 9, 19)));
+        assertFalse(belize.isHoliday(d(2023, 9, 19)));
     }
 }
