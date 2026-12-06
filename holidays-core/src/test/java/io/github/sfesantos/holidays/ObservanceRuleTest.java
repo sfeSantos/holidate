@@ -8,7 +8,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.Month;
+import java.time.Year;
 import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
@@ -111,6 +115,79 @@ class ObservanceRuleTest {
     }
 
     @Test
+    void sundayToSaturdayMovesOnlySundays() {
+        assertEquals(SATURDAY, observe(ObservanceRule.sundayToSaturday(), SUNDAY, Context.standard()));
+        assertEquals(SATURDAY, observe(ObservanceRule.sundayToSaturday(), SATURDAY, Context.standard()));
+        assertEquals(MONDAY, observe(ObservanceRule.sundayToSaturday(), MONDAY, Context.standard()));
+    }
+
+    @Test
+    void byWeekdayMovesEachDayByItsEntry() {
+        var rule = ObservanceRule.byWeekday(Map.of(
+                DayOfWeek.TUESDAY, -1, DayOfWeek.WEDNESDAY, -2, DayOfWeek.THURSDAY, 4, DayOfWeek.FRIDAY, 3));
+        var wednesday = TUESDAY.plusDays(1);
+        var thursday = TUESDAY.plusDays(2);
+        var friday = TUESDAY.plusDays(3);
+        var nextMonday = MONDAY.plusWeeks(1);
+
+        assertEquals(MONDAY, observe(rule, TUESDAY, Context.standard()));
+        assertEquals(MONDAY, observe(rule, wednesday, Context.standard()));
+        assertEquals(nextMonday, observe(rule, thursday, Context.standard()));
+        assertEquals(nextMonday, observe(rule, friday, Context.standard()));
+        assertEquals(MONDAY, observe(rule, MONDAY, Context.standard()));
+        assertEquals(SATURDAY, observe(rule, SATURDAY, Context.standard()));
+        assertEquals(SUNDAY, observe(rule, SUNDAY, Context.standard()));
+    }
+
+    @Test
+    void byWeekdayIgnoresOtherHolidays() {
+        var rule = ObservanceRule.byWeekday(Map.of(DayOfWeek.TUESDAY, -1));
+
+        assertEquals(MONDAY, observe(rule, TUESDAY, Context.standard().taking(MONDAY)));
+        assertFalse(rule.keepsOriginal());
+    }
+
+    @Test
+    void byWeekdayRulesWithTheSameMovesAreEqual() {
+        var first = ObservanceRule.byWeekday(Map.of(DayOfWeek.SUNDAY, -1));
+
+        assertEquals(first, ObservanceRule.byWeekday(Map.of(DayOfWeek.SUNDAY, -1)));
+        assertEquals(first, ObservanceRule.sundayToSaturday());
+        assertFalse(first.equals(ObservanceRule.byWeekday(Map.of(DayOfWeek.SUNDAY, 1))));
+    }
+
+    @Test
+    void byWeekdayRejectsATableThatWouldNotSettle() {
+        var chained = assertThrows(IllegalArgumentException.class,
+                () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.SATURDAY, 1, DayOfWeek.SUNDAY, 1)));
+        var withNull = new HashMap<DayOfWeek, Integer>();
+        withNull.put(DayOfWeek.MONDAY, null);
+
+        assertTrue(chained.getMessage().contains("SATURDAY moves to a SUNDAY"), chained.getMessage());
+        assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.MONDAY, 0)));
+        assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.MONDAY, 7)));
+        assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.MONDAY, -7)));
+        assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of()));
+        assertThrows(NullPointerException.class, () -> ObservanceRule.byWeekday(null));
+        assertThrows(NullPointerException.class, () -> ObservanceRule.byWeekday(withNull));
+    }
+
+    @Test
+    void aMovedHolidayKeepsItsOriginalDate() {
+        var koningsdag = Holiday.of("Koningsdag", HolidayRule.fixed(Month.APRIL, 27))
+                .withObservance(ObservanceRule.sundayToSaturday());
+        var calendar = HolidayCalendar.builder().layer(Layer.named("NL").add(koningsdag).build()).build();
+        var moved = calendar.holidaysIn(Year.of(2025)).get(0);
+        var unmoved = calendar.holidaysIn(Year.of(2026)).get(0);
+
+        assertEquals(LocalDate.of(2025, 4, 26), moved.observed());
+        assertEquals(LocalDate.of(2025, 4, 27), moved.original());
+        assertTrue(moved.isMoved());
+        assertEquals(LocalDate.of(2026, 4, 27), unmoved.observed());
+        assertFalse(unmoved.isMoved());
+    }
+
+    @Test
     void namedGivesTheBuiltInRules() {
         assertSame(ObservanceRule.none(), ObservanceRule.named("NONE"));
         assertSame(ObservanceRule.sundayToMonday(), ObservanceRule.named("SUNDAY_TO_MONDAY"));
@@ -118,6 +195,7 @@ class ObservanceRuleTest {
         assertSame(ObservanceRule.weekendAddsMonday(), ObservanceRule.named("WEEKEND_ADDS_MONDAY"));
         assertSame(ObservanceRule.saturdayToFridaySundayToMonday(), ObservanceRule.named("SATURDAY_TO_FRIDAY_SUNDAY_TO_MONDAY"));
         assertSame(ObservanceRule.nearestWeekday(), ObservanceRule.named("NEAREST_WEEKDAY"));
+        assertSame(ObservanceRule.sundayToSaturday(), ObservanceRule.named("SUNDAY_TO_SATURDAY"));
         assertSame(ObservanceRule.inherit(), ObservanceRule.named("INHERIT"));
     }
 

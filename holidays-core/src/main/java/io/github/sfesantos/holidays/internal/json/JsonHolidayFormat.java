@@ -5,6 +5,7 @@ import java.util.Objects;
 
 import io.github.sfesantos.holidays.HolidayRule;
 import io.github.sfesantos.holidays.Layer;
+import io.github.sfesantos.holidays.ObservanceRule;
 import io.github.sfesantos.holidays.format.HolidayFormat;
 
 public final class JsonHolidayFormat implements HolidayFormat {
@@ -25,6 +26,18 @@ public final class JsonHolidayFormat implements HolidayFormat {
         Objects.requireNonNull(text, "text must not be null");
 
         return LayerJsonReader.readRule(JsonReader.parse(text).asObject());
+    }
+
+    @Override
+    public ObservanceRule parseObservance(String text) {
+        Objects.requireNonNull(text, "text must not be null");
+        var trimmed = text.strip();
+
+        if (trimmed.startsWith("{")) {
+            return LayerJsonReader.readObservance(JsonReader.parse(trimmed), true);
+        }
+
+        return ObservanceRule.named(trimmed);
     }
 
     @Override

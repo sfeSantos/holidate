@@ -2,10 +2,12 @@ package io.github.sfesantos.holidays;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.UnaryOperator;
 
 import io.github.sfesantos.holidays.internal.ObservanceNames;
+import io.github.sfesantos.holidays.internal.WeekdayMoves;
 
 /**
  * Moves a holiday off a day on which it is not observed. A rule performs one
@@ -60,6 +62,21 @@ public interface ObservanceRule {
         return Observances.NEAREST_WEEKDAY;
     }
 
+    /** Sunday back to the Saturday before; every other day stays. */
+    static ObservanceRule sundayToSaturday() {
+        return Observances.SUNDAY_TO_SATURDAY;
+    }
+
+    /**
+     * Moves a holiday by the number of days given for the weekday it falls on, negative for earlier. A weekday
+     * with no entry stays, and so must the day a move lands on. Argentina's movable holidays are
+     * {@code byWeekday(Map.of(TUESDAY, -1, WEDNESDAY, -2, THURSDAY, 4, FRIDAY, 3))}. The rule looks at the weekday
+     * only, not at other holidays. Two rules with the same moves are equal.
+     */
+    static ObservanceRule byWeekday(Map<DayOfWeek, Integer> moves) {
+        return new WeekdayMoves(moves);
+    }
+
     /** The built-in rule with that data name, such as {@code SUNDAY_TO_MONDAY}; the names are the ones data files use. */
     static ObservanceRule named(String name) {
         Objects.requireNonNull(name, "name must not be null");
@@ -111,6 +128,8 @@ final class Observances {
             };
 
     static final ObservanceRule NEAREST_WEEKDAY = Observances::nearestWeekday;
+
+    static final ObservanceRule SUNDAY_TO_SATURDAY = new WeekdayMoves(Map.of(DayOfWeek.SUNDAY, -1));
 
     private Observances() {}
 

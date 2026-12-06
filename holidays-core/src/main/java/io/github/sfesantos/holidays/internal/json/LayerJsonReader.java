@@ -8,6 +8,7 @@ import java.time.Month;
 import java.time.MonthDay;
 import java.time.Year;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -219,7 +220,11 @@ final class LayerJsonReader {
         return Weekend.of(days.toArray(DayOfWeek[]::new));
     }
 
-    private static ObservanceRule readObservance(JsonValue value, boolean inheritAllowed) {
+    static ObservanceRule readObservance(JsonValue value, boolean inheritAllowed) {
+        if (value instanceof JsonObject object) {
+            return readWeekdayMoves(object);
+        }
+
         var name = value.asString();
         var rule = ObservanceNames.parse(name).orElseThrow(() -> value.error("unknown observance \"" + name + "\"; expected one of " + ObservanceNames.names()));
 
@@ -228,6 +233,25 @@ final class LayerJsonReader {
         }
 
         return rule;
+    }
+
+    private static ObservanceRule readWeekdayMoves(JsonObject object) {
+        object.allowOnly("move");
+        var table = object.require("move").asObject();
+        var moves = new EnumMap<DayOfWeek, Integer>(DayOfWeek.class);
+
+        for (var entry : table.members().entrySet()) {
+            var day = entry.getKey();
+            var move = entry.getValue();
+
+            try {
+                moves.put(DayOfWeek.valueOf(day), move.asInt());
+            } catch (IllegalArgumentException e) {
+                throw move.error("unknown DayOfWeek \"" + day + "\"; expected one of " + List.of(DayOfWeek.values()));
+            }
+        }
+
+        return guarded(table, () -> ObservanceRule.byWeekday(moves));
     }
 
     private static MonthDay monthDay(JsonValue value) {

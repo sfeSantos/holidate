@@ -18,6 +18,7 @@ public final class ObservanceNames {
         BY_NAME.put("WEEKEND_ADDS_MONDAY", ObservanceRule.weekendAddsMonday());
         BY_NAME.put("SATURDAY_TO_FRIDAY_SUNDAY_TO_MONDAY", ObservanceRule.saturdayToFridaySundayToMonday());
         BY_NAME.put("NEAREST_WEEKDAY", ObservanceRule.nearestWeekday());
+        BY_NAME.put("SUNDAY_TO_SATURDAY", ObservanceRule.sundayToSaturday());
         BY_NAME.put("INHERIT", ObservanceRule.inherit());
     }
 
@@ -29,7 +30,7 @@ public final class ObservanceNames {
 
     public static Optional<String> nameOf(ObservanceRule rule) {
         for (var entry : BY_NAME.entrySet()) {
-            if (entry.getValue() == rule) {
+            if (entry.getValue().equals(rule)) {
                 return Optional.of(entry.getKey());
             }
         }

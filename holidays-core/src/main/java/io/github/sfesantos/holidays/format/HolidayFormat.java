@@ -12,6 +12,7 @@ import java.util.Objects;
 
 import io.github.sfesantos.holidays.HolidayRule;
 import io.github.sfesantos.holidays.Layer;
+import io.github.sfesantos.holidays.ObservanceRule;
 import io.github.sfesantos.holidays.internal.json.JsonHolidayFormat;
 
 /**
@@ -64,6 +65,12 @@ public interface HolidayFormat {
      * holidays as rows instead of documents.
      */
     HolidayRule parseRule(String text);
+
+    /**
+     * One observance on its own: a built-in name such as {@code SUNDAY_TO_MONDAY}, or a table written as it
+     * appears under {@code "observance"} in a file, for example {@code {"move": {"SUNDAY": -1}}}.
+     */
+    ObservanceRule parseObservance(String text);
 
     String write(List<Layer> layers);
 
