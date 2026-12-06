@@ -88,4 +88,40 @@ class LatviaHolidaysTest {
 
         assertTrue(latvia.holidaysIn(Year.of(2026)).stream().noneMatch(holiday -> holiday.name().equals(name)));
     }
+
+    // 4 May is a holiday since the amendment of 21 March 2002, in force on 23 April 2002.
+    @Test
+    void restorationOfIndependenceDayIsAHolidayFrom2002() {
+        var latvia = Observed.calendar("LV");
+
+        assertFalse(latvia.isHoliday(d(2001, 5, 4)));
+        assertTrue(latvia.isHoliday(d(2002, 5, 4)));
+    }
+
+    // The amendment of 24 May 2007, in force on 26 June 2007, added 24 December and the day off after a weekend.
+    @Test
+    void christmasEveAndTheMondayOffStartIn2007() {
+        var latvia = Observed.calendar("LV");
+
+        assertFalse(latvia.isHoliday(d(2006, 12, 24)));
+        assertTrue(latvia.isHoliday(d(2007, 12, 24)));
+
+        assertTrue(latvia.isHoliday(d(2002, 5, 4)));
+        assertTrue(latvia.isBusinessDay(d(2002, 5, 6)));
+        assertTrue(latvia.isHoliday(d(2006, 11, 18)));
+        assertTrue(latvia.isBusinessDay(d(2006, 11, 20)));
+        assertFalse(latvia.isBusinessDay(d(2007, 11, 19)));
+        assertFalse(latvia.isBusinessDay(d(2008, 5, 5)));
+    }
+
+    // Article 1 names two days that were holidays once: the papal visit of 2018 and the hockey bronze of 2023.
+    @Test
+    void oneOffHolidaysOf2018And2023() {
+        var latvia = Observed.calendar("LV");
+
+        assertFalse(latvia.isBusinessDay(d(2018, 9, 24)));
+        assertTrue(latvia.isBusinessDay(d(2019, 9, 24)));
+        assertFalse(latvia.isBusinessDay(d(2023, 5, 29)));
+        assertTrue(latvia.isBusinessDay(d(2024, 5, 29)));
+    }
 }
