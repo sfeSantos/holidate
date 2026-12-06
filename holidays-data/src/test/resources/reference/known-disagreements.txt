@@ -80,18 +80,6 @@ EC | pack | 2025..2026 | Suspensión de la jornada laboral | one-off suspensions
 EC | pack | 2016 | 12-26 | the 2016 reform of article 65 was in force from 20 December 2016 and moved Christmas, a Sunday, to Monday 26 December; the reference starts the moves in 2017
 EC | reference | 2000..2016 | Carnival | before the 2016 reform Carnival was a recoverable rest day set by executive decree (Decreto 858 for 2016), not a day of rest of article 65
 EC | reference | 2018 | 04-30 | by presidential decree of 26 April 2018 the holiday stayed on Tuesday 1 May and Monday 30 April was a recoverable bridge day
-EC | reference | 2017..2030 | 05-01 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
-EC | reference | 2017..2030 | 05-24 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
-EC | reference | 2017..2030 | 08-10 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
-EC | reference | 2017..2030 | 10-09 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
-EC | reference | 2017..2030 | 11-02 | original date of a holiday moved with the 2 and 3 November pair; the pack lists the moved day as a date and cannot mark it as moved, #76
-EC | reference | 2017..2030 | 11-03 | original date of a holiday moved with the 2 and 3 November pair; the pack lists the moved day as a date and cannot mark it as moved, #76
-EC | reference | 2031..2040 | Labor Day (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
-EC | reference | 2031..2040 | The Battle of Pichincha (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
-EC | reference | 2031..2040 | Declaration of Independence of Quito (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
-EC | reference | 2031..2040 | Independence of Guayaquil (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
-EC | reference | 2031..2040 | All Souls' Day (observed) | 2 and 3 November move as a pair, which needs a weekday table observance that knows the adjacent holiday, #76 and #77
-EC | reference | 2031..2040 | Independence of Cuenca (observed) | 2 and 3 November move as a pair, which needs a weekday table observance that knows the adjacent holiday, #76 and #77
 EC | reference | 2027..2040 | Christmas Day (observed) | the government calendar for 2025 to 2030 keeps 25 December on its date on a weekend (Saturday 25 December 2027 is not moved); the reference still moves it
 EC | reference | 2027..2040 | New Year's Day (observed) | the government calendar for 2025 to 2030 keeps 1 January on its date on a weekend (Saturday 1 January 2028 is not moved); the reference still moves it
 
