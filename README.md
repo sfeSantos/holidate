@@ -1096,7 +1096,7 @@ CREATE TABLE holiday_layer (
     id          VARCHAR(64) PRIMARY KEY,
     parent_id   VARCHAR(64),     -- the layer this one extends
     weekend     VARCHAR(64),     -- 'SATURDAY,SUNDAY'; NULL leaves it to the layers below
-    observance  VARCHAR(40)      -- 'SUNDAY_TO_MONDAY'
+    observance  VARCHAR(200)     -- 'SUNDAY_TO_MONDAY', or '{"move": {"SUNDAY": -1}}'
 );
 
 CREATE TABLE holiday (
@@ -1107,7 +1107,7 @@ CREATE TABLE holiday (
     type        VARCHAR(16),
     valid_from  INTEGER,
     valid_until INTEGER,
-    observance  VARCHAR(40),
+    observance  VARCHAR(200),
     closes_at   VARCHAR(5)       -- '13:00'
 );
 ```

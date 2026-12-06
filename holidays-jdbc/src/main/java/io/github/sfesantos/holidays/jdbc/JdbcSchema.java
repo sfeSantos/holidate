@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
  *     id          VARCHAR(64) PRIMARY KEY,
  *     parent_id   VARCHAR(64),
  *     weekend     VARCHAR(64),     -- 'SATURDAY,SUNDAY'; NULL leaves it to the layers below
- *     observance  VARCHAR(40)      -- 'SUNDAY_TO_MONDAY'
+ *     observance  VARCHAR(200)     -- 'SUNDAY_TO_MONDAY', or '{"move": {"SUNDAY": -1}}' as "observance" in a JSON file
  * );
  *
  * CREATE TABLE holiday (
@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
  *     type        VARCHAR(16),
  *     valid_from  INTEGER,
  *     valid_until INTEGER,
- *     observance  VARCHAR(40),
+ *     observance  VARCHAR(200),
  *     closes_at   VARCHAR(5)       -- '13:00'
  * );
  * }</pre>

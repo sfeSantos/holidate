@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.Year;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -46,7 +47,7 @@ class JdbcDataProviderTest {
                 id          VARCHAR(64) PRIMARY KEY,
                 parent_id   VARCHAR(64),
                 weekend     VARCHAR(64),
-                observance  VARCHAR(40)
+                observance  VARCHAR(200)
             );
             CREATE TABLE holiday (
                 layer_id    VARCHAR(64)  NOT NULL,
@@ -56,7 +57,7 @@ class JdbcDataProviderTest {
                 type        VARCHAR(16),
                 valid_from  INTEGER,
                 valid_until INTEGER,
-                observance  VARCHAR(40),
+                observance  VARCHAR(200),
                 closes_at   VARCHAR(5)
             );
             """;
@@ -133,6 +134,7 @@ class JdbcDataProviderTest {
                     ('AE', 'Implied half day', NULL, '{"fixed": "12-31"}', NULL, NULL, NULL, NULL, '14:30'),
                     ('AE', 'Bank day', NULL, '{"fixed": "07-01"}', 'BANK', 2000, 2030, 'NONE', NULL),
                     ('AE', 'Kept day', NULL, '{"fixed": "05-04"}', NULL, NULL, NULL, 'WEEKEND_ADDS_MONDAY', NULL),
+                    ('AE', 'Table day', NULL, '{"fixed": "04-27"}', NULL, NULL, NULL, '{"move": {"SUNDAY": -1, "TUESDAY": -1}}', NULL),
                     ('AE', 'Day after', NULL, '{"nth": 4, "weekday": "THURSDAY", "month": "NOVEMBER", "shift": 1}', NULL, NULL, NULL, 'INHERIT', NULL);
                 """);
 
@@ -158,6 +160,8 @@ class JdbcDataProviderTest {
         assertEquals(Year.of(2030), byName.get("Bank day").periods().get(0).validity().until());
         assertEquals(ObservanceRule.none(), byName.get("Bank day").periods().get(0).observance());
         assertEquals(ObservanceRule.weekendAddsMonday(), byName.get("Kept day").periods().get(0).observance());
+        assertEquals(ObservanceRule.byWeekday(Map.of(DayOfWeek.SUNDAY, -1, DayOfWeek.TUESDAY, -1)),
+                byName.get("Table day").periods().get(0).observance());
         assertEquals(ObservanceRule.inherit(), byName.get("Day after").periods().get(0).observance());
 
         var dayAfter = HolidayCalendar.builder()

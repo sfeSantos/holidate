@@ -126,7 +126,7 @@ public final class JdbcDataProvider implements HolidayDataProvider {
         }
 
         if (observance != null) {
-            var rule = ObservanceRule.named(observance);
+            var rule = HolidayFormat.json().parseObservance(observance);
 
             if (rule == ObservanceRule.inherit()) {
                 throw new IllegalArgumentException("a layer cannot declare observance INHERIT; leave the column null instead");
@@ -257,7 +257,7 @@ public final class JdbcDataProvider implements HolidayDataProvider {
             }
 
             if (observance != null) {
-                period = period.withObservance(ObservanceRule.named(observance));
+                period = period.withObservance(HolidayFormat.json().parseObservance(observance));
             }
 
             if (closesAt != null) {
