@@ -14,7 +14,8 @@ import org.junit.jupiter.api.Test;
  * Trabajo art. 46, including 20 December (Ley 291 of 2022), with the dates
  * derived from the law. Under art. 47 a holiday on a Sunday gives the Monday
  * off: 21 December 2026 and 29 November 2027. Bridge days decreed for public
- * offices and the day a president takes office are not in the pack.
+ * offices are not in the pack. The day the elected president takes office is
+ * in art. 46 too; it comes every five years, so the pack lists the dates.
  */
 class PanamaHolidaysTest {
 
@@ -58,5 +59,29 @@ class PanamaHolidaysTest {
 
         assertFalse(panama.isHoliday(d(2021, 12, 20)));
         assertTrue(panama.isHoliday(d(2022, 12, 20)));
+    }
+
+    // Ley 55 of 2001, article 3: in force from 1 November 2004 (Gaceta Oficial 24431).
+    @Test
+    void colonDayIsNationalFrom2004() {
+        var panama = Observed.calendar("PA");
+
+        assertFalse(panama.isHoliday(d(2001, 11, 5)));
+        assertFalse(panama.isHoliday(d(2003, 11, 5)));
+        assertTrue(panama.isHoliday(d(2004, 11, 5)));
+    }
+
+    // Código de Trabajo art. 46: the day the elected president takes office, 1 September until 2004, 1 July since.
+    @Test
+    void inaugurationDayIsAHolidayEveryFiveYears() {
+        var panama = Observed.calendar("PA");
+
+        assertTrue(panama.isHoliday(d(2004, 9, 1)));
+        assertTrue(panama.isHoliday(d(2009, 7, 1)));
+        assertFalse(panama.isHoliday(d(2009, 9, 1)));
+        assertTrue(panama.isHoliday(d(2014, 7, 1)));
+        assertTrue(panama.isHoliday(d(2024, 7, 1)));
+        assertFalse(panama.isHoliday(d(2025, 7, 1)));
+        assertFalse(panama.isBusinessDay(d(2029, 7, 2)));
     }
 }
