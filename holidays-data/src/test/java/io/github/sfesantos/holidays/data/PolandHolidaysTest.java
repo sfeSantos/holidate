@@ -61,4 +61,13 @@ class PolandHolidaysTest {
         assertFalse(poland.isHoliday(d(2010, 1, 6)));
         assertTrue(poland.isHoliday(d(2011, 1, 6)));
     }
+
+    // The act of 7 November 2018 (Dz.U. 2018 poz. 2117) made 12 November 2018 a day off, once.
+    @Test
+    void independenceCentenaryIsADayOffIn2018Only() {
+        var poland = Observed.calendar("PL");
+
+        assertFalse(poland.isBusinessDay(d(2018, 11, 12)));
+        assertTrue(poland.isBusinessDay(d(2019, 11, 12)));
+    }
 }

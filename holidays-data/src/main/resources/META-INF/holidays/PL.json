@@ -15,6 +15,7 @@
         { "name": "Wniebowzięcie Najświętszej Maryi Panny", "rule": { "fixed": "08-15" } },
         { "name": "Wszystkich Świętych",                    "rule": { "fixed": "11-01" } },
         { "name": "Narodowe Święto Niepodległości",         "rule": { "fixed": "11-11" } },
+        { "name": "Święto Narodowe z okazji Setnej Rocznicy Odzyskania Niepodległości", "rule": { "date": "2018-11-12" } },
         { "name": "Wigilia Bożego Narodzenia",              "rule": { "fixed": "12-24" }, "from": 2025 },
         { "name": "Pierwszy dzień Bożego Narodzenia",       "rule": { "fixed": "12-25" } },
         { "name": "Drugi dzień Bożego Narodzenia",          "rule": { "fixed": "12-26" } }
