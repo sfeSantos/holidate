@@ -17,6 +17,7 @@ import io.github.sfesantos.holidays.Weekend;
 import io.github.sfesantos.holidays.YearRange;
 import io.github.sfesantos.holidays.format.HolidayFormatException;
 import io.github.sfesantos.holidays.internal.ObservanceNames;
+import io.github.sfesantos.holidays.internal.WeekdayMoves;
 import io.github.sfesantos.holidays.internal.json.JsonValue.JsonArray;
 import io.github.sfesantos.holidays.internal.json.JsonValue.JsonNumber;
 import io.github.sfesantos.holidays.internal.json.JsonValue.JsonObject;
@@ -196,8 +197,20 @@ final class LayerJsonWriter {
     }
 
     private static JsonValue writeObservance(ObservanceRule rule, String owner) {
-        return string(ObservanceNames.nameOf(rule)
-                .orElseThrow(() -> new HolidayFormatException(owner + " uses a custom observance rule, which has no data form")));
+        var name = ObservanceNames.nameOf(rule);
+
+        if (name.isPresent()) {
+            return string(name.get());
+        }
+
+        if (rule instanceof WeekdayMoves table) {
+            var moves = new LinkedHashMap<String, JsonValue>();
+            table.moves().forEach((day, move) -> moves.put(day.name(), number(move)));
+
+            return object(Map.of("move", object(moves)));
+        }
+
+        throw new HolidayFormatException(owner + " uses a custom observance rule, which has no data form");
     }
 
     private static JsonValue writeWeekend(Weekend weekend) {

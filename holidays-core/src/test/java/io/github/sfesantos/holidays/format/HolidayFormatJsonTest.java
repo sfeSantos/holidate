@@ -19,6 +19,7 @@ import java.time.LocalTime;
 import java.time.Month;
 import java.time.Year;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -286,6 +287,13 @@ class HolidayFormatJsonTest {
         "{\"layers\": [{\"id\": \"ES\", \"weekend\": [\"SATURDAY\", \"CAturday\"]}]} | 1 | 50 | unknown DayOfWeek \"CAturday\"",
         "{\"layers\": [{\"id\": \"ES\", \"observance\": \"INHERIT\"}]}              | 1 | 40 | cannot declare observance INHERIT",
         "{\"layers\": [{\"id\": \"ES\", \"observance\": \"MONDAY\"}]}               | 1 | 40 | unknown observance \"MONDAY\"",
+        "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"CAturday\": 1}}}]} | 1 | 62 | unknown DayOfWeek \"CAturday\"",
+        "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"SUNDAY\": 0}}}]} | 1 | 49 | must be between -6 and 6 and not 0",
+        "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"SUNDAY\": 7}}}]} | 1 | 49 | must be between -6 and 6 and not 0",
+        "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"SUNDAY\": \"-1\"}}}]} | 1 | 60 | expected an integer but found a string",
+        "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {}}}]}          | 1 | 49 | needs at least one move",
+        "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"shift\": 1}}]}           | 1 | 50 | unknown member \"shift\"",
+        "{\"layers\": [{\"id\": \"ES\", \"observance\": {}}]}                      | 1 | 40 | missing required member \"move\"",
         "{\"layers\": [{\"id\": \"ES\", \"holidays\": [{\"name\": \"x\"}]}]}         | 1 | 39 | missing required member \"rule\"",
         "{\"layers\": [{\"id\": \"ES\", \"holidays\": [{\"name\": \"x\", \"rule\": {}}]}]} | 1 | 61 | exactly one of",
         "{\"layers\": [{\"id\": \"ES\", \"holidays\": [{\"name\": \"x\", \"rule\": {\"fixed\": \"01-01\", \"easter\": 1}}]}]} | 1 | 61 | exactly one of",
@@ -462,7 +470,7 @@ class HolidayFormatJsonTest {
             var text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
             var quoted = ObservanceNames.names().replaceAll("(\\w+)", "\"$1\"");
 
-            assertTrue(text.contains("\"observance\": { \"type\": \"string\", \"enum\": " + quoted + " }"), quoted);
+            assertTrue(text.contains("{ \"type\": \"string\", \"enum\": " + quoted + " }"), quoted);
         }
     }
 
@@ -476,5 +484,45 @@ class HolidayFormatJsonTest {
 
         assertEquals(ObservanceRule.weekendAddsMonday(), layers.get(0).additions().get(0).periods().get(0).observance());
         assertTrue(JSON.write(layers).contains("\"WEEKEND_ADDS_MONDAY\""));
+    }
+
+    @Test
+    void aWeekdayTableIsReadAndWrittenAsAnObject() {
+        var json = """
+                {"layers": [{"id": "AR", "observance": {"move": {"SUNDAY": 1}}, "holidays": [
+                    {"name": "San Martín", "rule": {"fixed": "08-17"},
+                     "observance": {"move": {"FRIDAY": 3, "TUESDAY": -1, "WEDNESDAY": -2, "THURSDAY": 4}}}]}]}
+                """;
+        var layers = JSON.parse(json);
+        var table = ObservanceRule.byWeekday(Map.of(
+                DayOfWeek.TUESDAY, -1, DayOfWeek.WEDNESDAY, -2, DayOfWeek.THURSDAY, 4, DayOfWeek.FRIDAY, 3));
+        var written = JSON.write(layers);
+
+        assertEquals(ObservanceRule.byWeekday(Map.of(DayOfWeek.SUNDAY, 1)), layers.get(0).observance());
+        assertEquals(table, layers.get(0).additions().get(0).periods().get(0).observance());
+        assertTrue(written.replaceAll("\\s+", " ").contains("\"TUESDAY\": -1, \"WEDNESDAY\": -2, \"THURSDAY\": 4, \"FRIDAY\": 3"), written);
+        assertEquals(written, JSON.write(JSON.parse(written)));
+    }
+
+    @Test
+    void aTableEqualToANamedRuleIsWrittenByName() {
+        var json = """
+                {"layers": [{"id": "NL", "holidays": [
+                    {"name": "Koningsdag", "rule": {"fixed": "04-27"}, "observance": {"move": {"SUNDAY": -1}}}]}]}
+                """;
+        var layers = JSON.parse(json);
+
+        assertEquals(ObservanceRule.sundayToSaturday(), layers.get(0).additions().get(0).periods().get(0).observance());
+        assertTrue(JSON.write(layers).contains("\"observance\": \"SUNDAY_TO_SATURDAY\""));
+    }
+
+    @Test
+    void parsesAnObservanceOnItsOwn() {
+        assertEquals(ObservanceRule.nearestWeekday(), JSON.parseObservance(" NEAREST_WEEKDAY "));
+        assertEquals(ObservanceRule.inherit(), JSON.parseObservance("INHERIT"));
+        assertEquals(ObservanceRule.byWeekday(Map.of(DayOfWeek.SATURDAY, -1)), JSON.parseObservance("{\"move\": {\"SATURDAY\": -1}}"));
+        assertThrows(IllegalArgumentException.class, () -> JSON.parseObservance("MONDAY"));
+        assertThrows(HolidayFormatException.class, () -> JSON.parseObservance("{\"move\": {\"SATURDAY\": 0}}"));
+        assertThrows(NullPointerException.class, () -> JSON.parseObservance(null));
     }
 }

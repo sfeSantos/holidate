@@ -7,7 +7,7 @@
       "holidays": [
         { "name": "New Year's Day",                      "rule": { "fixed": "01-01" } },
         { "name": "George Price Day",                    "rule": { "fixed": "01-15" }, "from": 2021 },
-        { "name": "National Heroes and Benefactors Day", "rule": { "weekdayAfter": "MONDAY", "base": "03-05" } },
+        { "name": "National Heroes and Benefactors Day", "rule": { "fixed": "03-09" }, "observance": { "move": { "TUESDAY": -1, "WEDNESDAY": -2, "THURSDAY": -3, "FRIDAY": 3, "SATURDAY": 2, "SUNDAY": 1 } } },
         { "name": "General Election Day",                "rule": { "date": "2025-03-12" } },
         { "name": "Good Friday",                         "rule": { "easter": -2 } },
         { "name": "Holy Saturday",                       "rule": { "easter": -1 } },
@@ -16,7 +16,7 @@
             { "rule": { "fixed": "05-01" }, "until": 2023 },
             { "dates": ["2024-04-29"] },
             { "rule": { "fixed": "05-01" }, "observance": "WEEKEND_TO_MONDAY", "from": 2025 } ] },
-        { "name": "Commonwealth Day",                    "rule": { "weekdayAfter": "MONDAY", "base": "05-20" }, "until": 2021 },
+        { "name": "Commonwealth Day",                    "rule": { "fixed": "05-24" }, "observance": { "move": { "TUESDAY": -1, "WEDNESDAY": -2, "THURSDAY": -3, "FRIDAY": 3, "SATURDAY": 2, "SUNDAY": 1 } }, "until": 2021 },
         { "name": "Emancipation Day", "periods": [
             { "rule": { "fixed": "08-01" }, "from": 2021, "until": 2022 },
             { "dates": ["2023-07-31"] },
@@ -25,8 +25,8 @@
         { "name": "State Funeral of Queen Elizabeth II", "rule": { "date": "2022-09-19" } },
         { "name": "Independence Day",                    "rule": { "fixed": "09-21" } },
         { "name": "Indigenous People's Resistance Day", "periods": [
-            { "rule": { "weekdayAfter": "MONDAY", "base": "10-08" }, "until": 2020 },
-            { "rule": { "weekdayAfter": "MONDAY", "base": "10-08" }, "from": 2022 } ] },
+            { "rule": { "fixed": "10-12" }, "observance": { "move": { "TUESDAY": -1, "WEDNESDAY": -2, "THURSDAY": -3, "FRIDAY": 3, "SATURDAY": 2, "SUNDAY": 1 } }, "until": 2020 },
+            { "rule": { "fixed": "10-12" }, "observance": { "move": { "TUESDAY": -1, "WEDNESDAY": -2, "THURSDAY": -3, "FRIDAY": 3, "SATURDAY": 2, "SUNDAY": 1 } }, "from": 2022 } ] },
         { "name": "Garifuna Settlement Day",             "rule": { "fixed": "11-19" } },
         { "name": "Christmas Day",                       "rule": { "fixed": "12-25" } },
         { "name": "Boxing Day", "periods": [

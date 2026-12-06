@@ -16,7 +16,9 @@ import org.junit.jupiter.api.Test;
  * Feriados Nacionales 2025 - 2030". A holiday on Tuesday is taken on the
  * Monday before, one on Wednesday or Thursday on the Friday after, Saturday
  * on Friday and Sunday on Monday; 1 January, 25 December and Carnival
- * Tuesday never move, and 2 and 3 November move as a pair.
+ * Tuesday never move, and 2 and 3 November move as a pair. The pack writes
+ * the moves as tables by weekday. The pair is two tables, one for each day,
+ * read off the seven weekdays the calendars from 2017 to 2030 cover.
  *
  * <p>The reform is in force since 20 December 2016. Before it the nine days
  * of article 65 stayed on their date and Carnival was a recoverable rest
@@ -181,5 +183,31 @@ class EcuadorHolidayCalendarTest {
         assertFalse(ecuador.isHoliday(d(2022, 11, 2)));
         assertTrue(ecuador.isHoliday(d(2022, 11, 3)));
         assertTrue(ecuador.isHoliday(d(2022, 11, 4)));
+    }
+
+    @Test
+    void aMovedHolidayKeepsTheDateOfArticle65() {
+        var ecuador = Observed.calendar("EC");
+        var labourDay = ecuador.holidayOn(d(2025, 5, 2)).orElseThrow();
+
+        assertEquals(d(2025, 5, 1), labourDay.original());
+        assertTrue(labourDay.isMoved());
+        assertEquals(d(2025, 11, 2), ecuador.holidayOn(d(2025, 11, 4)).orElseThrow().original());
+        assertEquals(d(2027, 11, 3), ecuador.holidayOn(d(2027, 11, 1)).orElseThrow().original());
+    }
+
+    // 2031 is the first year past the government calendar; 2 November is a Sunday as in 2025
+    @Test
+    void theTablesHoldPastThePublishedCalendar() {
+        var ecuador = Observed.calendar("EC");
+
+        assertTrue(ecuador.isHoliday(d(2031, 5, 2)));
+        assertTrue(ecuador.isBusinessDay(d(2031, 5, 1)));
+        assertTrue(ecuador.isHoliday(d(2031, 11, 3)));
+        assertTrue(ecuador.isHoliday(d(2031, 11, 4)));
+        assertTrue(ecuador.isHoliday(d(2035, 11, 1)));
+        assertTrue(ecuador.isHoliday(d(2035, 11, 2)));
+        assertTrue(ecuador.isBusinessDay(d(2018, 4, 30)));
+        assertTrue(ecuador.isHoliday(d(2018, 5, 1)));
     }
 }

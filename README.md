@@ -433,9 +433,24 @@ works inside a period, and takes `type`, `observance` and `closesAt` but no
 Overlapping periods fail with the line and column of the second one.
 Observance names are
 `NONE`, `SUNDAY_TO_MONDAY`, `WEEKEND_TO_MONDAY`, `WEEKEND_ADDS_MONDAY`,
-`SATURDAY_TO_FRIDAY_SUNDAY_TO_MONDAY` and `NEAREST_WEEKDAY`;
-`ObservanceRule.named(name)` gives the rule for a name. `custom` rules
-and observances exist only in Java and cannot be written. The JSON Schema
+`SATURDAY_TO_FRIDAY_SUNDAY_TO_MONDAY`, `NEAREST_WEEKDAY` and
+`SUNDAY_TO_SATURDAY`; `ObservanceRule.named(name)` gives the rule for a name.
+
+Some countries move a holiday by the weekday it falls on. Write that as a
+table in place of the name: the days to add for each weekday, negative for
+earlier. A weekday left out stays. Argentina moves a "feriado trasladable" to
+the Monday before from Tuesday or Wednesday and to the Monday after from
+Thursday or Friday:
+
+```json
+{ "name": "Día de la Soberanía Nacional", "rule": { "fixed": "11-20" },
+  "observance": { "move": { "TUESDAY": -1, "WEDNESDAY": -2, "THURSDAY": 4, "FRIDAY": 3 } } }
+```
+
+A table looks at the weekday only, not at other holidays, and is applied
+once: the day a move lands on is final. The occurrence keeps the date of the
+rule as `original()`. `custom` rules and observances exist only in Java and
+cannot be written. The JSON Schema
 ships in the jar at `META-INF/holidays/holidays.schema.json`, so files can be
 validated with any tool before loading.
 
@@ -875,8 +890,12 @@ set through `Holiday.validFrom` and friends.
 **`ObservanceRule`** moves a holiday off a day on which it is not observed.
 Built-in rules: `none()`, `sundayToMonday()`, `weekendToMonday()`,
 `weekendAddsMonday()` (keeps the weekend date and adds the weekday),
-`saturdayToFridaySundayToMonday()` (the US federal model), `nearestWeekday()`
-and `inherit()`, which means "use the layer's or calendar's rule". A custom
+`saturdayToFridaySundayToMonday()` (the US federal model), `nearestWeekday()`,
+`sundayToSaturday()` and `inherit()`, which means "use the layer's or
+calendar's rule". `byWeekday(Map<DayOfWeek, Integer>)` moves a holiday by the
+days given for the weekday it falls on, as
+`byWeekday(Map.of(TUESDAY, -1, WEDNESDAY, -2, THURSDAY, 4, FRIDAY, 3))`; the
+calendar applies it once, and two tables with the same moves are equal. A custom
 rule is a lambda that gets an **`ObservanceContext`** to ask whether a date is
 a weekend or already taken by another holiday.
 
@@ -1001,8 +1020,9 @@ HebrewCalendar.toLocalDate(5786, HebrewMonth.NISAN.numberIn(5786).orElseThrow(),
 **`HolidayFormat`** reads and writes layers as data. `HolidayFormat.json()`
 is the only format today; `parse(String | Reader | Path)` returns
 `List<Layer>` and `write(layers)` or `write(layers, Path)` goes the other way.
-`parseRule(text)` reads one rule object on its own, for sources that keep
-holidays as rows.
+`parseRule(text)` reads one rule object on its own and
+`parseObservance(text)` one observance, a name or a table, for sources that
+keep holidays as rows.
 **`HolidayFormatException`** carries the `line()` and `column()` of the first
 problem. See [Data files](#data-files).
 
@@ -1096,7 +1116,7 @@ CREATE TABLE holiday_layer (
     id          VARCHAR(64) PRIMARY KEY,
     parent_id   VARCHAR(64),     -- the layer this one extends
     weekend     VARCHAR(64),     -- 'SATURDAY,SUNDAY'; NULL leaves it to the layers below
-    observance  VARCHAR(40)      -- 'SUNDAY_TO_MONDAY'
+    observance  VARCHAR(200)     -- 'SUNDAY_TO_MONDAY', or '{"move": {"SUNDAY": -1}}'
 );
 
 CREATE TABLE holiday (
@@ -1107,14 +1127,14 @@ CREATE TABLE holiday (
     type        VARCHAR(16),
     valid_from  INTEGER,
     valid_until INTEGER,
-    observance  VARCHAR(40),
+    observance  VARCHAR(200),
     closes_at   VARCHAR(5)       -- '13:00'
 );
 ```
 
 A row reads like a holiday in a [data file](#data-files): `rule` holds the
 same rule object, `shift` included, and `type`, `observance` and `closes_at`
-take the same values. `action` says whether the row adds a holiday, overrides
+take the same values; an observance table goes in as its JSON text. `action` says whether the row adds a holiday, overrides
 one from a layer below or removes it; a `REMOVE` row needs only the layer and
 the name. A holiday with several periods takes one row per period: rows of a
 layer that share a name and an action become one holiday, which is why the
@@ -1253,6 +1273,7 @@ second each. The targets are the ones the project set for itself at the start.
 | First touch of a year (build the index) | 3.1 µs | 10.8 KB | < 50 µs |
 | First touch of a year, Orthodox calendar of 12 holidays | 2.7 µs | 9.0 KB | |
 | First touch of a year, every holiday under `weekendAddsMonday()` | 4.2 µs | 18.3 KB | |
+| First touch of a year, every holiday under a `byWeekday` table | 3.3 µs | 12.9 KB | |
 | `GregorianEaster.of(year)` | 9.7 ns | 24 B (the `LocalDate`) | |
 | `OrthodoxEaster.of(year)` | 8.1 ns | 24 B | |
 | `JulianEaster.of(year)` | 6.4 ns | 24 B | |

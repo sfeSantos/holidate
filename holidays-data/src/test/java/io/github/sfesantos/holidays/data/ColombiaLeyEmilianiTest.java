@@ -79,4 +79,14 @@ class ColombiaLeyEmilianiTest {
         assertFalse(colombia.isHoliday(d(2025, 7, 14)));
         assertTrue(colombia.isHoliday(d(2026, 7, 13)));
     }
+
+    @Test
+    void aHolidayMovedToMondayKeepsItsDate() {
+        var colombia = Observed.calendar("CO");
+        var epiphany = colombia.holidayOn(d(2026, 1, 12)).orElseThrow();
+
+        assertEquals(d(2026, 1, 6), epiphany.original());
+        assertTrue(epiphany.isMoved());
+        assertFalse(colombia.holidayOn(d(2025, 1, 6)).orElseThrow().isMoved());
+    }
 }

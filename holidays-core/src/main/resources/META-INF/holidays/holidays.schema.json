@@ -97,6 +97,35 @@
     "monthDay": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "description": "MM-DD" },
     "dayOfWeek": { "type": "string", "enum": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] },
     "month": { "type": "string", "enum": ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"] },
-    "observance": { "type": "string", "enum": ["NONE", "SUNDAY_TO_MONDAY", "WEEKEND_TO_MONDAY", "WEEKEND_ADDS_MONDAY", "SATURDAY_TO_FRIDAY_SUNDAY_TO_MONDAY", "NEAREST_WEEKDAY", "INHERIT"] }
+    "observance": {
+      "description": "A built-in rule by name, or a table of moves by weekday.",
+      "oneOf": [
+        { "type": "string", "enum": ["NONE", "SUNDAY_TO_MONDAY", "WEEKEND_TO_MONDAY", "WEEKEND_ADDS_MONDAY", "SATURDAY_TO_FRIDAY_SUNDAY_TO_MONDAY", "NEAREST_WEEKDAY", "SUNDAY_TO_SATURDAY", "INHERIT"] },
+        { "$ref": "#/$defs/weekdayMoves" }
+      ]
+    },
+    "weekdayMoves": {
+      "type": "object",
+      "description": "Days added to a holiday for the weekday it falls on, negative for earlier. A weekday left out stays. The table is applied once.",
+      "additionalProperties": false,
+      "required": ["move"],
+      "properties": {
+        "move": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "MONDAY": { "$ref": "#/$defs/weekdayMove" },
+            "TUESDAY": { "$ref": "#/$defs/weekdayMove" },
+            "WEDNESDAY": { "$ref": "#/$defs/weekdayMove" },
+            "THURSDAY": { "$ref": "#/$defs/weekdayMove" },
+            "FRIDAY": { "$ref": "#/$defs/weekdayMove" },
+            "SATURDAY": { "$ref": "#/$defs/weekdayMove" },
+            "SUNDAY": { "$ref": "#/$defs/weekdayMove" }
+          }
+        }
+      }
+    },
+    "weekdayMove": { "type": "integer", "minimum": -6, "maximum": 6, "not": { "const": 0 } }
   }
 }

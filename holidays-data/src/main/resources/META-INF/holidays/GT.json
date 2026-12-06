@@ -17,7 +17,7 @@
             { "dates": ["2011-07-01", "2015-06-29", "2016-07-01"] },
             { "rule": { "fixed": "06-30" }, "from": 2012, "until": 2014 },
             { "rule": { "fixed": "06-30" }, "from": 2017, "until": 2018 },
-            { "rule": { "weekdayAfter": "MONDAY", "base": "06-27" }, "from": 2019 } ] },
+            { "rule": { "fixed": "06-30" }, "observance": { "move": { "TUESDAY": -1, "WEDNESDAY": -2, "THURSDAY": 4, "FRIDAY": 3, "SATURDAY": 2, "SUNDAY": 1 } }, "from": 2019 } ] },
         { "name": "Día de la Independencia", "rule": { "fixed": "09-15" } },
         { "name": "Día de la Revolución", "periods": [
             { "rule": { "fixed": "10-20" }, "until": 2017 },
