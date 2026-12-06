@@ -11,6 +11,7 @@
         { "name": "Christi Himmelfahrt",       "rule": { "easter": 39 } },
         { "name": "Pfingstmontag",             "rule": { "easter": 50 } },
         { "name": "Tag der Deutschen Einheit", "rule": { "fixed": "10-03" } },
+        { "name": "Reformationsjubiläum",      "rule": { "date": "2017-10-31" } },
         { "name": "1. Weihnachtstag",          "rule": { "fixed": "12-25" } },
         { "name": "2. Weihnachtstag",          "rule": { "fixed": "12-26" } }
       ]
