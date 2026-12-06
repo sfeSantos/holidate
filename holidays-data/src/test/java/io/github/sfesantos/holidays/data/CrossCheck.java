@@ -41,6 +41,9 @@ final class CrossCheck {
         }
     }
 
+    /** A holiday at the edge of the compared years can be observed just outside them. */
+    private static final int EDGE_DAYS = 7;
+
     private CrossCheck() {}
 
     static List<Difference> compare(String layer, HolidayCalendar calendar, ReferenceDates reference) {
@@ -55,7 +58,7 @@ final class CrossCheck {
         var observed = new TreeMap<LocalDate, String>();
         var movedFrom = new HashSet<LocalDate>();
 
-        for (var occurrence : calendar.holidaysBetween(start, end)) {
+        for (var occurrence : calendar.holidaysBetween(start.minusDays(EDGE_DAYS), end.plusDays(EDGE_DAYS))) {
             if (!isCompared(occurrence)) {
                 continue;
             }

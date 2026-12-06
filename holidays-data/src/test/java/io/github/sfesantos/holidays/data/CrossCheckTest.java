@@ -66,6 +66,14 @@ class CrossCheckTest {
     }
 
     @Test
+    void aHolidayObservedJustBeforeTheFirstYearIsNotADifference() {
+        var names = new TreeMap<>(Map.of(d(2000, 1, 1), "New Year's Day"));
+        var reference = new ReferenceDates("XX", Set.of(2000), names);
+
+        assertEquals(List.of(), CrossCheck.compare("XX", calendar(MOVED.replace("07-04", "01-01")), reference));
+    }
+
+    @Test
     void yearsTheReferenceDoesNotCoverAreNotCompared() {
         var differences = CrossCheck.compare("ES", calendar(WRONG_EASTER_OFFSET), ReferenceDates.load("ES"));
 
