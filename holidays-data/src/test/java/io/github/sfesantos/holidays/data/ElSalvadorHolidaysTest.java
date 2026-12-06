@@ -49,6 +49,16 @@ class ElSalvadorHolidaysTest {
         assertTrue(elSalvador.isBusinessDay(d(2026, 5, 11)));
     }
 
+    // The legislative decree of 28 November 2012 made 17 June a paid holiday,
+    // first kept in 2013.
+    @Test
+    void fathersDayStartsIn2013() {
+        var elSalvador = Observed.calendar("SV");
+
+        assertFalse(elSalvador.isHoliday(d(2012, 6, 17)));
+        assertTrue(elSalvador.isHoliday(d(2013, 6, 17)));
+    }
+
     @Test
     void sanSalvadorFestivitiesAreNotNational() {
         var elSalvador = Observed.calendar("SV");
