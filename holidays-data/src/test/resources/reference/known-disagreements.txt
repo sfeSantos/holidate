@@ -48,15 +48,10 @@ BZ | pack | 2027..2038 | Labour Day | the Press Office notice for 2027 (PR271-26
 BZ | pack | 2024..2040 | Emancipation Day | the Press Office notices for 2024 and 2025 keep Emancipation Day on Thursday and Friday 1 August, only the 2023 notice moved it to a Monday
 BZ | reference | 2024..2040 | Emancipation Day (observed) | the reference moves 1 August to a Monday as the 2023 notice did, the notices for 2024 and 2025 do not
 BZ | pack | 2024..2030 | 03-11 | the Press Office notice for 2024 gives Monday 11 March as National Heroes and Benefactors Day, in lieu of Saturday 9 March
-BZ | reference | 2024..2030 | 03-09 | the reference leaves 9 March on a Saturday, the 2024 notice moves it to Monday 11 March
 BZ | pack | 2024..2030 | 10-14 | the Press Office notice for 2024 gives Monday 14 October as Indigenous Peoples' Resistance Day, in lieu of Saturday 12 October
-BZ | reference | 2024..2030 | 10-12 | the reference leaves 12 October on a Saturday, the 2024 notice moves it to Monday 14 October
 BZ | pack | 2002..2019 | 03-11 | unverified: the reference leaves 9 March on the Saturday in 2002, 2013 and 2019, the pack moves it to the Monday as the 2024 notice does, no official list for those years was found
-BZ | reference | 2002..2019 | 03-09 | unverified: same Saturday case of 9 March in 2002, 2013 and 2019, seen from the reference side
 BZ | pack | 2002..2019 | 10-14 | unverified: the reference leaves 12 October on the Saturday in 2002, 2013 and 2019, the pack moves it to the Monday as the 2024 notice does, no official list for those years was found
-BZ | reference | 2002..2019 | 10-12 | unverified: same Saturday case of 12 October in 2002, 2013 and 2019, seen from the reference side
 BZ | pack | 2003..2014 | 05-26 | unverified: the reference leaves Commonwealth Day on Saturday 24 May in 2003, 2008 and 2014, the pack moves it to the Monday like the other section 3(3) days, no official list for those years was found
-BZ | reference | 2003..2014 | 05-24 | unverified: same Saturday case of 24 May in 2003, 2008 and 2014, seen from the reference side
 
 # CA
 CA | pack | 2000..2040 | Canada Day | Holidays Act (R.S.C. 1985, c. H-5) section 2(2): when July 1 is a Sunday, July 2 is the legal holiday; the reference keeps the Sunday only

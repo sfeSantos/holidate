@@ -156,4 +156,14 @@ class BelizeHolidaysTest {
         assertTrue(belize.isHoliday(d(2022, 9, 19)));
         assertFalse(belize.isHoliday(d(2023, 9, 19)));
     }
+
+    @Test
+    void aDayMovedToMondayKeepsItsDate() {
+        var belize = Observed.calendar("BZ");
+        var heroesDay = belize.holidayOn(d(2027, 3, 8)).orElseThrow();
+
+        assertEquals(d(2027, 3, 9), heroesDay.original());
+        assertTrue(heroesDay.isMoved());
+        assertFalse(belize.holidayOn(d(2026, 3, 9)).orElseThrow().isMoved());
+    }
 }
