@@ -52,4 +52,22 @@ class LithuaniaHolidaysTest {
         assertTrue(lithuania.isHoliday(d(2020, 11, 2)));
         assertFalse(lithuania.isBusinessDay(d(2020, 11, 2)));
     }
+
+    // Law IX-1656 added 24 June to article 162 of the old Labour Code on 26 June 2003, two days after the date.
+    @Test
+    void midsummerIsAHolidayFrom2004() {
+        var lithuania = Observed.calendar("LT");
+
+        assertFalse(lithuania.isHoliday(d(2003, 6, 24)));
+        assertTrue(lithuania.isHoliday(d(2004, 6, 24)));
+    }
+
+    // The Seimas made 24 December a holiday in December 2010, in force from 2011.
+    @Test
+    void christmasEveIsAHolidayFrom2011() {
+        var lithuania = Observed.calendar("LT");
+
+        assertFalse(lithuania.isHoliday(d(2010, 12, 24)));
+        assertTrue(lithuania.isHoliday(d(2011, 12, 24)));
+    }
 }
