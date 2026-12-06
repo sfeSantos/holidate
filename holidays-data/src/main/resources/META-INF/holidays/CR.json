@@ -7,14 +7,42 @@
         { "name": "Año Nuevo",                                              "rule": { "fixed": "01-01" } },
         { "name": "Jueves Santo",                                           "rule": { "easter": -3 } },
         { "name": "Viernes Santo",                                          "rule": { "easter": -2 } },
-        { "name": "Día de Juan Santamaría",                                 "rule": { "fixed": "04-11" } },
-        { "name": "Día Internacional del Trabajo",                          "rule": { "fixed": "05-01" } },
-        { "name": "Anexión del Partido de Nicoya",                          "rule": { "fixed": "07-25" } },
+        { "name": "Día de Juan Santamaría", "periods": [
+            { "rule": { "fixed": "04-11" }, "until": 2005 },
+            { "dates": ["2006-04-17", "2007-04-16", "2008-04-14", "2023-04-10", "2024-04-15"] },
+            { "rule": { "fixed": "04-11" }, "from": 2009, "until": 2022 },
+            { "rule": { "fixed": "04-11" }, "from": 2025 } ] },
+        { "name": "Día Internacional del Trabajo", "periods": [
+            { "rule": { "fixed": "05-01" }, "until": 2020 },
+            { "dates": ["2021-05-03"] },
+            { "rule": { "fixed": "05-01" }, "from": 2022 } ] },
+        { "name": "Anexión del Partido de Nicoya", "periods": [
+            { "rule": { "fixed": "07-25" }, "until": 2005 },
+            { "dates": ["2006-07-31", "2007-07-30", "2008-07-28", "2020-07-27", "2021-07-26", "2023-07-24"] },
+            { "rule": { "fixed": "07-25" }, "from": 2009, "until": 2019 },
+            { "rule": { "fixed": "07-25" }, "from": 2022, "until": 2022 },
+            { "rule": { "fixed": "07-25" }, "from": 2024 } ] },
         { "name": "Día de la Virgen de los Ángeles",                        "rule": { "fixed": "08-02" } },
-        { "name": "Día de la Madre",                                        "rule": { "fixed": "08-15" } },
-        { "name": "Día de la Persona Negra y la Cultura Afrocostarricense", "rule": { "fixed": "08-31" } },
-        { "name": "Día de la Independencia",                                "rule": { "fixed": "09-15" } },
-        { "name": "Día de la Abolición del Ejército",                       "rule": { "fixed": "12-01" }, "from": 2020 },
+        { "name": "Día de la Madre", "periods": [
+            { "rule": { "fixed": "08-15" }, "until": 2005 },
+            { "dates": ["2006-08-21", "2007-08-20", "2020-08-17", "2023-08-14"] },
+            { "rule": { "fixed": "08-15" }, "from": 2008, "until": 2019 },
+            { "rule": { "fixed": "08-15" }, "from": 2021, "until": 2022 },
+            { "rule": { "fixed": "08-15" }, "from": 2024 } ] },
+        { "name": "Día de la Persona Negra y la Cultura Afrocostarricense", "periods": [
+            { "dates": ["2022-09-04", "2023-09-03"] },
+            { "rule": { "fixed": "08-31" }, "from": 2024 } ] },
+        { "name": "Día de la Independencia", "periods": [
+            { "rule": { "fixed": "09-15" }, "until": 2019 },
+            { "dates": ["2020-09-14", "2021-09-13", "2022-09-19"] },
+            { "rule": { "fixed": "09-15" }, "from": 2023 } ] },
+        { "name": "Día de las Culturas",                                    "dates": [
+            "2000-10-16", "2001-10-15", "2002-10-12", "2003-10-12", "2004-10-18", "2005-10-17", "2006-10-16",
+            "2007-10-15", "2008-10-12", "2009-10-12", "2010-10-18", "2011-10-17", "2012-10-15", "2013-10-12",
+            "2014-10-12", "2015-10-12", "2016-10-17", "2017-10-16", "2018-10-15", "2019-10-12"] },
+        { "name": "Día de la Abolición del Ejército", "periods": [
+            { "dates": ["2020-11-30", "2021-11-29", "2022-12-05"] },
+            { "rule": { "fixed": "12-01" }, "from": 2023 } ] },
         { "name": "Navidad",                                                "rule": { "fixed": "12-25" } }
       ]
     }
