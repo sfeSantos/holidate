@@ -18,7 +18,8 @@ import io.github.sfesantos.holidays.HolidayType;
  * rest are ordinary working holidays, kept as {@code OBSERVANCE}. Uruguay
  * publishes no yearly list, so the dates are derived from the law. Semana de
  * Turismo is the whole week by law; the pack lists Monday to Friday. 1 March
- * 2025 is the presidential handover, a paid day off under Decreto 120/985.
+ * of a presidential handover, every five years, is a holiday under Ley 7.556
+ * and a paid day off under Decreto 120/985; the pack lists the years.
  *
  * <p>Ley 16.805 moves 19 April, 18 May and 12 October to a Monday from
  * Tuesday to Friday and leaves them alone from Saturday to Monday, which no
@@ -93,11 +94,24 @@ class UruguayHolidaysTest {
     }
 
     @Test
-    void presidentialHandoverIsAHolidayIn2025Only() {
+    void presidentialHandoverIsAHolidayInItsYearOnly() {
         var uruguay = Observed.calendar("UY");
 
         assertEquals(HolidayType.PUBLIC, uruguay.holidayOn(d(2025, 3, 1)).orElseThrow().type());
         assertFalse(uruguay.isHoliday(d(2026, 3, 1)));
         assertFalse(uruguay.isHoliday(d(2027, 3, 1)));
+    }
+
+    // Decreto 120/985 article 2: every 1 March that is a handover, as article 158 of the Constitution sets it.
+    @Test
+    void presidentialHandoverComesEveryFiveYears() {
+        var uruguay = Observed.calendar("UY");
+
+        assertEquals(HolidayType.PUBLIC, uruguay.holidayOn(d(2020, 3, 1)).orElseThrow().type());
+        assertFalse(uruguay.isBusinessDay(d(2010, 3, 1)));
+        assertFalse(uruguay.isBusinessDay(d(2005, 3, 1)));
+        assertTrue(uruguay.isHoliday(d(2030, 3, 1)));
+        assertFalse(uruguay.isHoliday(d(2019, 3, 1)));
+        assertFalse(uruguay.isHoliday(d(2021, 3, 1)));
     }
 }
