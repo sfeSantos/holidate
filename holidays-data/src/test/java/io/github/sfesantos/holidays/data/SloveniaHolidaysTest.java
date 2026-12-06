@@ -81,4 +81,13 @@ class SloveniaHolidaysTest {
         assertFalse(slovenia.isHoliday(d(2026, 8, 7)));
         assertTrue(slovenia.isHoliday(d(2027, 8, 7)));
     }
+
+    // The 2023 amendment of the Zakon o odpravi posledic naravnih nesreč made 14 August 2023 work-free.
+    @Test
+    void solidarityDayIsWorkFreeIn2023Only() {
+        var slovenia = Observed.calendar("SI");
+
+        assertFalse(slovenia.isBusinessDay(d(2023, 8, 14)));
+        assertTrue(slovenia.isBusinessDay(d(2024, 8, 14)));
+    }
 }
