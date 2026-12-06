@@ -21,12 +21,10 @@ import io.github.sfesantos.holidays.HolidayType;
  * of a presidential handover, every five years, is a holiday under Ley 7.556
  * and a paid day off under Decreto 120/985; the pack lists the years.
  *
- * <p>Ley 16.805 moves 19 April, 18 May and 12 October to a Monday from
- * Tuesday to Friday and leaves them alone from Saturday to Monday, which no
- * rule gives. For 18 May and 12 October the pack uses the Monday of a
- * seven-day window from 2026 and pins 2025, when both fall on a Sunday, as
- * dated one-offs. 19 April stays on its date, which is right for 2025 to
- * 2027.
+ * <p>Ley 16.805 moves 19 April, 18 May and 12 October to the Monday before
+ * from Tuesday or Wednesday and to the Monday after from Thursday or Friday,
+ * and leaves them alone from Saturday to Monday. The pack writes that as a
+ * table of moves by weekday.
  */
 class UruguayHolidaysTest {
 
@@ -113,5 +111,20 @@ class UruguayHolidaysTest {
         assertTrue(uruguay.isHoliday(d(2030, 3, 1)));
         assertFalse(uruguay.isHoliday(d(2019, 3, 1)));
         assertFalse(uruguay.isHoliday(d(2021, 3, 1)));
+    }
+
+    // 2028 to 2031 are derived from Ley 16.805; no yearly list is published
+    @Test
+    void theMovableDaysFollowLey16805() {
+        var uruguay = Observed.calendar("UY");
+        var landing = uruguay.holidayOn(d(2028, 4, 17)).orElseThrow();
+
+        assertEquals(d(2028, 4, 19), landing.original());
+        assertTrue(uruguay.isHoliday(d(2029, 4, 23)));
+        assertTrue(uruguay.isHoliday(d(2030, 5, 18)));
+        assertFalse(uruguay.isHoliday(d(2030, 5, 20)));
+        assertTrue(uruguay.isHoliday(d(2031, 10, 12)));
+        assertFalse(uruguay.isHoliday(d(2031, 10, 13)));
+        assertTrue(uruguay.isHoliday(d(2024, 4, 19)));
     }
 }
