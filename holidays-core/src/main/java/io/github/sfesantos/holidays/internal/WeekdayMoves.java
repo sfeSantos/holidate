@@ -12,8 +12,8 @@ import io.github.sfesantos.holidays.ObservanceRule;
 
 /**
  * An observance that moves a holiday by a number of days chosen by the
- * weekday it falls on. A weekday with no entry stays. The day a move lands
- * on must stay too, so the rule settles in one step.
+ * weekday it falls on. A weekday with no entry stays. The calendar applies
+ * the table once, so the day a move lands on may have a move of its own.
  */
 public record WeekdayMoves(Map<DayOfWeek, Integer> moves) implements ObservanceRule {
 
@@ -31,24 +31,15 @@ public record WeekdayMoves(Map<DayOfWeek, Integer> moves) implements ObservanceR
                 Objects.requireNonNull(day, "weekday must not be null"),
                 Objects.requireNonNull(move, "move must not be null")));
 
-        for (var entry : copy.entrySet()) {
-            check(entry.getKey(), entry.getValue(), copy);
-        }
+        copy.forEach(WeekdayMoves::check);
 
         moves = Collections.unmodifiableMap(copy);
     }
 
-    private static void check(DayOfWeek day, int move, Map<DayOfWeek, Integer> moves) {
+    private static void check(DayOfWeek day, int move) {
         if (move == 0 || move <= -DAYS_IN_WEEK || move >= DAYS_IN_WEEK) {
             throw new IllegalArgumentException(
                     "the move for " + day + " must be between -6 and 6 and not 0 but is " + move);
-        }
-
-        var target = day.plus(move);
-
-        if (moves.containsKey(target)) {
-            throw new IllegalArgumentException(
-                    day + " moves to a " + target + ", which has a move of its own; the day a move lands on must stay");
         }
     }
 

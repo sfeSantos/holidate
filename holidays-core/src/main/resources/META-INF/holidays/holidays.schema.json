@@ -106,7 +106,7 @@
     },
     "weekdayMoves": {
       "type": "object",
-      "description": "Days added to a holiday for the weekday it falls on, negative for earlier. A weekday left out stays, and so must the day a move lands on.",
+      "description": "Days added to a holiday for the weekday it falls on, negative for earlier. A weekday left out stays. The table is applied once.",
       "additionalProperties": false,
       "required": ["move"],
       "properties": {

@@ -291,7 +291,6 @@ class HolidayFormatJsonTest {
         "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"SUNDAY\": 0}}}]} | 1 | 49 | must be between -6 and 6 and not 0",
         "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"SUNDAY\": 7}}}]} | 1 | 49 | must be between -6 and 6 and not 0",
         "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"SUNDAY\": \"-1\"}}}]} | 1 | 60 | expected an integer but found a string",
-        "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {\"SATURDAY\": 1, \"SUNDAY\": 1}}}]} | 1 | 49 | SATURDAY moves to a SUNDAY",
         "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"move\": {}}}]}          | 1 | 49 | needs at least one move",
         "{\"layers\": [{\"id\": \"ES\", \"observance\": {\"shift\": 1}}]}           | 1 | 50 | unknown member \"shift\"",
         "{\"layers\": [{\"id\": \"ES\", \"observance\": {}}]}                      | 1 | 40 | missing required member \"move\"",

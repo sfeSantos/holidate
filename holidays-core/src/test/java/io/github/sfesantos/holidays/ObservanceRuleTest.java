@@ -157,14 +157,20 @@ class ObservanceRuleTest {
     }
 
     @Test
-    void byWeekdayRejectsATableThatWouldNotSettle() {
-        var chained = assertThrows(IllegalArgumentException.class,
-                () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.SATURDAY, 1, DayOfWeek.SUNDAY, 1)));
+    void byWeekdayIsAppliedOnce() {
+        var rule = ObservanceRule.byWeekday(Map.of(DayOfWeek.SATURDAY, 1, DayOfWeek.SUNDAY, 1));
+
+        assertEquals(SUNDAY, observe(rule, SATURDAY, Context.standard()));
+        assertEquals(MONDAY, observe(rule, SUNDAY, Context.standard()));
+    }
+
+    @Test
+    void byWeekdayRejectsBadMoves() {
         var withNull = new HashMap<DayOfWeek, Integer>();
         withNull.put(DayOfWeek.MONDAY, null);
+        var zero = assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.MONDAY, 0)));
 
-        assertTrue(chained.getMessage().contains("SATURDAY moves to a SUNDAY"), chained.getMessage());
-        assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.MONDAY, 0)));
+        assertTrue(zero.getMessage().contains("MONDAY must be between -6 and 6"), zero.getMessage());
         assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.MONDAY, 7)));
         assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of(DayOfWeek.MONDAY, -7)));
         assertThrows(IllegalArgumentException.class, () -> ObservanceRule.byWeekday(Map.of()));

@@ -69,9 +69,10 @@ public interface ObservanceRule {
 
     /**
      * Moves a holiday by the number of days given for the weekday it falls on, negative for earlier. A weekday
-     * with no entry stays, and so must the day a move lands on. Argentina's movable holidays are
+     * with no entry stays. Argentina's movable holidays are
      * {@code byWeekday(Map.of(TUESDAY, -1, WEDNESDAY, -2, THURSDAY, 4, FRIDAY, 3))}. The rule looks at the weekday
-     * only, not at other holidays. Two rules with the same moves are equal.
+     * only, not at other holidays, and the calendar applies it once instead of repeating it. Two rules with the
+     * same moves are equal.
      */
     static ObservanceRule byWeekday(Map<DayOfWeek, Integer> moves) {
         return new WeekdayMoves(moves);
