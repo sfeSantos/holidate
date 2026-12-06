@@ -91,4 +91,35 @@ class SlovakiaHolidaysTest {
         assertFalse(slovakia.isHoliday(d(2020, 10, 28)));
         assertTrue(slovakia.isHoliday(d(2021, 10, 28)));
     }
+
+    // Until 530/2023 Z. z. every state holiday was a day of rest under § 2 (1).
+    @Test
+    void constitutionDayWasADayOfRestUntil2023() {
+        var slovakia = Observed.calendar("SK");
+
+        assertEquals(HolidayType.PUBLIC, slovakia.holidayOn(d(2023, 9, 1)).orElseThrow().type());
+        assertFalse(slovakia.isBusinessDay(d(2023, 9, 1)));
+        assertEquals(HolidayType.OBSERVANCE, slovakia.holidayOn(d(2024, 9, 1)).orElseThrow().type());
+    }
+
+    // 17 November is a state holiday since 442/2001 Z. z., in force on 15 November 2001, and worked from 2025.
+    @Test
+    void freedomAndDemocracyDayWasADayOfRestFrom2001To2024() {
+        var slovakia = Observed.calendar("SK");
+
+        assertFalse(slovakia.isHoliday(d(2000, 11, 17)));
+        assertEquals(HolidayType.PUBLIC, slovakia.holidayOn(d(2001, 11, 17)).orElseThrow().type());
+        assertFalse(slovakia.isBusinessDay(d(2023, 11, 17)));
+        assertEquals(HolidayType.OBSERVANCE, slovakia.holidayOn(d(2025, 11, 17)).orElseThrow().type());
+    }
+
+    // § 4a: in 2018 only, 30 October is a state holiday for the centenary of the Declaration of the Slovak Nation.
+    @Test
+    void declarationCentenaryIsAHolidayIn2018Only() {
+        var slovakia = Observed.calendar("SK");
+
+        assertFalse(slovakia.isBusinessDay(d(2018, 10, 30)));
+        assertFalse(slovakia.isHoliday(d(2017, 10, 30)));
+        assertFalse(slovakia.isHoliday(d(2019, 10, 30)));
+    }
 }
