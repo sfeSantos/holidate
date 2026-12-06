@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -21,8 +23,9 @@ import org.junit.jupiter.api.Test;
  * <p>Ley 19.668 moves San Pedro y San Pablo (29 June) and Encuentro de Dos
  * Mundos (12 October) to a Monday from Tuesday to Friday and leaves them
  * alone at the weekend, which no rule gives. The pack uses the Monday of a
- * seven-day window from 2026 and pins 2025, when both fall on a Sunday, as
- * dated one-offs. The lists below are the legal holidays without election
+ * seven-day window and lists the weekend years up to 2040 as dates. Ley
+ * 20.299 moves 31 October to a Friday from Tuesday and Wednesday, written
+ * the same way. The lists below are the legal holidays without election
  * days.
  */
 class ChileHolidaysTest {
@@ -74,6 +77,106 @@ class ChileHolidaysTest {
         assertFalse(chile.isHoliday(d(2027, 1, 2)));
     }
 
+    // Ley 20.983 was published on 30 December 2016
+    @Test
+    void newYearOnASundayHadNoMondayBefore2017() {
+        var chile = Observed.calendar("CL");
+
+        assertFalse(chile.isHoliday(d(2006, 1, 2)));
+        assertFalse(chile.isHoliday(d(2012, 1, 2)));
+        assertTrue(chile.isHoliday(d(2017, 1, 2)));
+    }
+
+    // Ley 19.668, in force from 2000
+    @Test
+    void mondayHolidaysMoveFromTuesdayToFridayAndStayAtTheWeekend() {
+        var chile = Observed.calendar("CL");
+
+        assertTrue(chile.isHoliday(d(2000, 6, 26)));
+        assertFalse(chile.isHoliday(d(2000, 6, 29)));
+        assertTrue(chile.isHoliday(d(2000, 10, 9)));
+        assertTrue(chile.isHoliday(d(2001, 7, 2)));
+        assertTrue(chile.isHoliday(d(2001, 10, 15)));
+        assertTrue(chile.isHoliday(d(2024, 6, 29)));
+        assertTrue(chile.isHoliday(d(2024, 10, 12)));
+        assertTrue(chile.isHoliday(d(2030, 6, 29)));
+        assertFalse(chile.isHoliday(d(2030, 7, 1)));
+        assertTrue(chile.isHoliday(d(2031, 10, 12)));
+        assertFalse(chile.isHoliday(d(2031, 10, 13)));
+        assertTrue(chile.isHoliday(d(2036, 6, 29)));
+    }
+
+    // Ley 19.668 moved Corpus Christi to the Monday before; Ley 20.148 replaced it in 2007
+    @Test
+    void corpusChristiIsAMondayHolidayFrom2000To2006() {
+        var chile = Observed.calendar("CL");
+
+        assertTrue(chile.isHoliday(d(2000, 6, 19)));
+        assertTrue(chile.isHoliday(d(2006, 6, 12)));
+        assertFalse(chile.isHoliday(d(2007, 6, 4)));
+    }
+
+    // Ley 19.588, repealed by Ley 19.793 in March 2002
+    @Test
+    void nationalUnityDayIsTheFirstMondayOfSeptemberUntil2001() {
+        var chile = Observed.calendar("CL");
+
+        assertTrue(chile.isHoliday(d(2000, 9, 4)));
+        assertTrue(chile.isHoliday(d(2001, 9, 3)));
+        assertFalse(chile.isHoliday(d(2002, 9, 2)));
+    }
+
+    // Ley 19.790 makes the day of an official census a holiday
+    @Test
+    void censusDaysAreHolidays() {
+        var chile = Observed.calendar("CL");
+
+        assertTrue(chile.isHoliday(d(2002, 4, 24)));
+        assertTrue(chile.isHoliday(d(2017, 4, 19)));
+        assertFalse(chile.isHoliday(d(2018, 4, 19)));
+    }
+
+    // Ley 20.299, article 2
+    @Test
+    void evangelicalChurchesDayMovesToFridayFromTuesdayAndWednesday() {
+        var chile = Observed.calendar("CL");
+
+        assertTrue(chile.isHoliday(d(2012, 11, 2)));
+        assertFalse(chile.isHoliday(d(2012, 10, 31)));
+        assertTrue(chile.isHoliday(d(2017, 10, 27)));
+        assertFalse(chile.isHoliday(d(2017, 10, 31)));
+        assertTrue(chile.isHoliday(d(2019, 10, 31)));
+        assertTrue(chile.isHoliday(d(2028, 10, 27)));
+        assertTrue(chile.isHoliday(d(2040, 11, 2)));
+    }
+
+    // Ley 19.973 (2004), Ley 20.215 (Monday 17 or Friday 20), Ley 20.450 (2010), Ley 20.983
+    // (Friday 17) and Ley 21.482 (2022)
+    @Test
+    void extraFiestasPatriasDaysFollowTheirLaws() {
+        var chile = Observed.calendar("CL");
+
+        assertEquals(List.of(d(2004, 9, 17), d(2004, 9, 18), d(2004, 9, 19)), septemberOf(2004));
+        assertEquals(List.of(d(2007, 9, 17), d(2007, 9, 18), d(2007, 9, 19)), septemberOf(2007));
+        assertEquals(List.of(d(2010, 9, 17), d(2010, 9, 18), d(2010, 9, 19), d(2010, 9, 20)), septemberOf(2010));
+        assertEquals(List.of(d(2013, 9, 18), d(2013, 9, 19), d(2013, 9, 20)), septemberOf(2013));
+        assertEquals(List.of(d(2021, 9, 17), d(2021, 9, 18), d(2021, 9, 19)), septemberOf(2021));
+        assertEquals(List.of(d(2022, 9, 16), d(2022, 9, 18), d(2022, 9, 19)), septemberOf(2022));
+        assertEquals(List.of(d(2023, 9, 18), d(2023, 9, 19)), septemberOf(2023));
+        assertTrue(chile.isHoliday(d(2030, 9, 20)));
+    }
+
+    // Ley 21.357: 21 June in 2021 by its transitory article, then the solstice
+    @Test
+    void indigenousPeoplesDayStartsIn2021() {
+        var chile = Observed.calendar("CL");
+
+        assertFalse(chile.isHoliday(d(2020, 6, 21)));
+        assertTrue(chile.isHoliday(d(2021, 6, 21)));
+        assertTrue(chile.isHoliday(d(2024, 6, 20)));
+        assertFalse(chile.isHoliday(d(2024, 6, 21)));
+    }
+
     @Test
     void fridayBeforeFiestasPatriasIsAHolidayIn2027Only() {
         var chile = Observed.calendar("CL");
@@ -91,5 +194,12 @@ class ChileHolidaysTest {
         assertTrue(chile.isHoliday(d(2007, 7, 16)));
         assertFalse(chile.isHoliday(d(2007, 10, 31)));
         assertTrue(chile.isHoliday(d(2008, 10, 31)));
+    }
+
+    private static List<LocalDate> septemberOf(int year) {
+        return Observed.datesIn("CL", year)
+                .stream()
+                .filter(date -> date.getMonth() == Month.SEPTEMBER)
+                .toList();
     }
 }
