@@ -106,4 +106,14 @@ class GuatemalaHolidaysTest {
         assertEquals(HolidayType.HALF_DAY, guatemala.holidayOn(d(2026, 12, 24)).orElseThrow().type());
         assertEquals(HolidayType.HALF_DAY, guatemala.holidayOn(d(2026, 12, 31)).orElseThrow().type());
     }
+
+    @Test
+    void armyDayMovedToMondayKeepsItsDate() {
+        var guatemala = Observed.calendar("GT");
+        var armyDay = guatemala.holidayOn(d(2026, 6, 29)).orElseThrow();
+
+        assertEquals(d(2026, 6, 30), armyDay.original());
+        assertTrue(armyDay.isMoved());
+        assertFalse(guatemala.isHoliday(d(2026, 6, 30)));
+    }
 }
