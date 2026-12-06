@@ -21,11 +21,11 @@ import org.junit.jupiter.api.Test;
  * in 2025 and on 21 June in 2026 and 2027.
  *
  * <p>Ley 19.668 moves San Pedro y San Pablo (29 June) and Encuentro de Dos
- * Mundos (12 October) to a Monday from Tuesday to Friday and leaves them
- * alone at the weekend, which no rule gives. The pack uses the Monday of a
- * seven-day window and lists the weekend years up to 2040 as dates. Ley
- * 20.299 moves 31 October to a Friday from Tuesday and Wednesday, written
- * the same way. The lists below are the legal holidays without election
+ * Mundos (12 October) to the Monday of their week from Tuesday, Wednesday or
+ * Thursday and to the Monday after from Friday, and leaves them alone at the
+ * weekend. Ley 20.299 moves 31 October to the Friday before from Tuesday and
+ * to the Friday after from Wednesday. The pack writes both as a table of
+ * moves by weekday. The lists below are the legal holidays without election
  * days.
  */
 class ChileHolidaysTest {
@@ -201,5 +201,21 @@ class ChileHolidaysTest {
                 .stream()
                 .filter(date -> date.getMonth() == Month.SEPTEMBER)
                 .toList();
+    }
+
+    // 2041 is the first year past the dated lists the pack had before the tables
+    @Test
+    void theMovesHoldInYearsNoListCovered() {
+        var chile = Observed.calendar("CL");
+        var evangelicas = chile.holidayOn(d(2045, 10, 27)).orElseThrow();
+
+        assertTrue(chile.isHoliday(d(2041, 6, 29)));
+        assertTrue(chile.isBusinessDay(d(2041, 7, 1)));
+        assertTrue(chile.isHoliday(d(2042, 10, 12)));
+        assertTrue(chile.isBusinessDay(d(2042, 10, 13)));
+        assertEquals(d(2045, 10, 31), evangelicas.original());
+        assertTrue(chile.isBusinessDay(d(2045, 10, 31)));
+        assertTrue(chile.isHoliday(d(2046, 11, 2)));
+        assertEquals(d(2018, 6, 29), chile.holidayOn(d(2018, 7, 2)).orElseThrow().original());
     }
 }
