@@ -11,9 +11,15 @@
         { "name": "Día de las Américas",        "rule": { "fixed": "04-14" } },
         { "name": "Día del Trabajo",            "rule": { "fixed": "05-01" } },
         { "name": "Día de la Independencia",    "rule": { "fixed": "09-15" } },
-        { "name": "Día de Morazán",             "rule": { "nth": 1, "weekday": "WEDNESDAY", "month": "OCTOBER" } },
-        { "name": "Descubrimiento de América",  "rule": { "nth": 1, "weekday": "WEDNESDAY", "month": "OCTOBER", "shift": 1 } },
-        { "name": "Día de las Fuerzas Armadas", "rule": { "nth": 1, "weekday": "WEDNESDAY", "month": "OCTOBER", "shift": 2 } },
+        { "name": "Día de Morazán", "periods": [
+            { "rule": { "fixed": "10-03" }, "until": 2014 },
+            { "rule": { "nth": 1, "weekday": "WEDNESDAY", "month": "OCTOBER" }, "from": 2015 } ] },
+        { "name": "Descubrimiento de América", "periods": [
+            { "rule": { "fixed": "10-12" }, "until": 2014 },
+            { "rule": { "nth": 1, "weekday": "WEDNESDAY", "month": "OCTOBER", "shift": 1 }, "from": 2015 } ] },
+        { "name": "Día de las Fuerzas Armadas", "periods": [
+            { "rule": { "fixed": "10-21" }, "until": 2014 },
+            { "rule": { "nth": 1, "weekday": "WEDNESDAY", "month": "OCTOBER", "shift": 2 }, "from": 2015 } ] },
         { "name": "Navidad",                    "rule": { "fixed": "12-25" } }
       ]
     }

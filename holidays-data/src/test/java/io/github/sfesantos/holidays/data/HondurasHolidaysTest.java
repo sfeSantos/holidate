@@ -52,4 +52,17 @@ class HondurasHolidaysTest {
         assertFalse(honduras.isHoliday(d(2026, 10, 12)));
         assertFalse(honduras.isHoliday(d(2026, 10, 21)));
     }
+
+    // Decreto 78-2015 was published in La Gaceta 33,834 of 14 September 2015.
+    @Test
+    void octoberHolidaysKeptTheirDatesUntil2014() {
+        var honduras = Observed.calendar("HN");
+
+        assertTrue(honduras.isHoliday(d(2014, 10, 3)));
+        assertTrue(honduras.isHoliday(d(2014, 10, 21)));
+        assertFalse(honduras.isHoliday(d(2014, 10, 1)));
+        assertTrue(honduras.isHoliday(d(2015, 10, 7)));
+        assertTrue(honduras.isHoliday(d(2015, 10, 9)));
+        assertFalse(honduras.isHoliday(d(2015, 10, 12)));
+    }
 }
