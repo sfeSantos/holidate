@@ -1,6 +1,8 @@
 package io.github.sfesantos.holidays.benchmarks;
 
+import java.time.DayOfWeek;
 import java.time.Year;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import org.openjdk.jmh.annotations.Benchmark;
@@ -59,6 +61,32 @@ public class IndexBenchmark {
                     .layers(Spain.NATIONAL, Spain.ANDALUCIA, Spain.MALAGA, KEEPING)
                     .build();
         }
+    }
+
+    /** The same calendar with every holiday under a table of moves by weekday. */
+    @State(Scope.Thread)
+    public static class WeekdayTableCalendar {
+
+        private static final Layer MOVING = Layer.named("moving")
+                .observance(ObservanceRule.byWeekday(Map.of(
+                        DayOfWeek.TUESDAY, -1, DayOfWeek.WEDNESDAY, -2, DayOfWeek.THURSDAY, 4, DayOfWeek.FRIDAY, 3)))
+                .build();
+
+        HolidayCalendar calendar;
+
+        @Setup(Level.Invocation)
+        public void build() {
+            calendar = HolidayCalendar.builder()
+                    .layers(Spain.NATIONAL, Spain.ANDALUCIA, Spain.MALAGA, MOVING)
+                    .build();
+        }
+    }
+
+    @Benchmark
+    public HolidayCalendar buildIndexForOneYearUnderAWeekdayTable(WeekdayTableCalendar moving) {
+        moving.calendar.warmUp(Year.of(2026), Year.of(2026));
+
+        return moving.calendar;
     }
 
     @Benchmark
