@@ -18,8 +18,7 @@ import io.github.sfesantos.holidays.HolidayType;
  * Article 3 of the Algemene termijnenwet; 2025 is derived from the same
  * rules. Koningsdag is 27 April, or Saturday 26 April when the 27th is a
  * Sunday, as in 2025; until 2013 it was Koninginnedag on 30 April, or
- * Saturday 29 April. The JSON format has no rule for that, so the pack
- * lists the Saturday years from 1980 up to 2042 and is a day late in 2053.
+ * Saturday 29 April: the {@code SUNDAY_TO_SATURDAY} observance.
  * Goede Vrijdag is only equated with a holiday by Article
  * 3(2) and is a normal working day for most people, so it is an
  * {@code OBSERVANCE}. Bevrijdingsdag is named in Article 3(1) and is kept
@@ -90,5 +89,17 @@ class NetherlandsHolidaysTest {
         assertTrue(netherlands.isHoliday(d(2031, 4, 26)));
         assertFalse(netherlands.isHoliday(d(2031, 4, 27)));
         assertTrue(netherlands.isHoliday(d(2036, 4, 26)));
+    }
+
+    @Test
+    void koningsdagMovedToSaturdayKeepsItsOriginalDate() {
+        var netherlands = Observed.calendar("NL");
+        var moved = netherlands.holidayOn(d(2053, 4, 26)).orElseThrow();
+
+        assertEquals("Koningsdag", moved.name());
+        assertEquals(d(2053, 4, 27), moved.original());
+        assertTrue(moved.isMoved());
+        assertFalse(netherlands.isHoliday(d(2053, 4, 27)));
+        assertFalse(netherlands.holidayOn(d(2026, 4, 27)).orElseThrow().isMoved());
     }
 }
