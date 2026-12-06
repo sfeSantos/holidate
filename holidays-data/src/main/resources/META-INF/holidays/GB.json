@@ -7,8 +7,24 @@
       "holidays": [
         { "name": "New Year's Day",         "rule": { "fixed": "01-01" } },
         { "name": "Good Friday",            "rule": { "easter": -2 } },
-        { "name": "Early May bank holiday", "rule": { "nth": 1, "weekday": "MONDAY", "month": "MAY" } },
-        { "name": "Spring bank holiday",    "rule": { "nth": -1, "weekday": "MONDAY", "month": "MAY" } },
+        { "name": "Royal wedding bank holiday", "rule": { "date": "2011-04-29" } },
+        { "name": "Early May bank holiday", "periods": [
+            { "rule": { "nth": 1, "weekday": "MONDAY", "month": "MAY" }, "until": 2019 },
+            { "dates": ["2020-05-08"] },
+            { "rule": { "nth": 1, "weekday": "MONDAY", "month": "MAY" }, "from": 2021 } ] },
+        { "name": "Bank holiday for the coronation of King Charles III", "rule": { "date": "2023-05-08" } },
+        { "name": "Spring bank holiday", "periods": [
+            { "rule": { "nth": -1, "weekday": "MONDAY", "month": "MAY" }, "until": 2001 },
+            { "dates": ["2002-06-04"] },
+            { "rule": { "nth": -1, "weekday": "MONDAY", "month": "MAY" }, "from": 2003, "until": 2011 },
+            { "dates": ["2012-06-04"] },
+            { "rule": { "nth": -1, "weekday": "MONDAY", "month": "MAY" }, "from": 2013, "until": 2021 },
+            { "dates": ["2022-06-02"] },
+            { "rule": { "nth": -1, "weekday": "MONDAY", "month": "MAY" }, "from": 2023 } ] },
+        { "name": "Golden Jubilee bank holiday",   "rule": { "date": "2002-06-03" } },
+        { "name": "Diamond Jubilee bank holiday",  "rule": { "date": "2012-06-05" } },
+        { "name": "Platinum Jubilee bank holiday", "rule": { "date": "2022-06-03" } },
+        { "name": "Bank Holiday for the State Funeral of Queen Elizabeth II", "rule": { "date": "2022-09-19" } },
         { "name": "Christmas Day",          "rule": { "fixed": "12-25" } },
         { "name": "Boxing Day",             "rule": { "fixed": "12-26" } }
       ]
