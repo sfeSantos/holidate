@@ -58,6 +58,29 @@ class NewZealandHolidaysTest {
         assertEquals("ANZAC Day", newZealand.holidayOn(d(2027, 4, 26)).orElseThrow().name());
     }
 
+    /** Holidays (Full Recognition of Waitangi Day and ANZAC Day) Amendment Act 2013, in force 1 January 2014. */
+    @Test
+    void waitangiDayAndAnzacDayStayedOnTheWeekendBefore2014() {
+        var newZealand = Observed.calendar("NZ");
+
+        assertTrue(newZealand.isHoliday(d(2011, 2, 6)));
+        assertFalse(newZealand.isHoliday(d(2011, 2, 7)));
+        assertTrue(newZealand.isHoliday(d(2010, 4, 25)));
+        assertFalse(newZealand.isHoliday(d(2010, 4, 26)));
+        assertEquals("ANZAC Day", newZealand.holidayOn(d(2015, 4, 27)).orElseThrow().name());
+        assertEquals("Waitangi Day", newZealand.holidayOn(d(2016, 2, 8)).orElseThrow().name());
+    }
+
+    /** Queen Elizabeth II Memorial Day Act 2022, sections 6 and 7. */
+    @Test
+    void queenElizabethMemorialDayHappenedOnce() {
+        var newZealand = Observed.calendar("NZ");
+
+        assertEquals("Queen Elizabeth II Memorial Day", newZealand.holidayOn(d(2022, 9, 26)).orElseThrow().name());
+        assertFalse(newZealand.isHoliday(d(2021, 9, 26)));
+        assertFalse(newZealand.isHoliday(d(2023, 9, 26)));
+    }
+
     @Test
     void christmasOnSaturdayTakesMondayAndBoxingDayTuesday() {
         var newZealand = Observed.calendar("NZ");

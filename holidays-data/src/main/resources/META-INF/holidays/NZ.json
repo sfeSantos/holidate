@@ -6,9 +6,13 @@
       "holidays": [
         { "name": "New Year's Day",           "rule": { "fixed": "01-01" }, "observance": "WEEKEND_TO_MONDAY" },
         { "name": "Day after New Year's Day", "rule": { "fixed": "01-02" }, "observance": "WEEKEND_TO_MONDAY" },
-        { "name": "Waitangi Day",             "rule": { "fixed": "02-06" }, "observance": "WEEKEND_TO_MONDAY" },
+        { "name": "Waitangi Day",             "periods": [
+            { "rule": { "fixed": "02-06" }, "until": 2013, "observance": "NONE" },
+            { "rule": { "fixed": "02-06" }, "from": 2014, "observance": "WEEKEND_TO_MONDAY" } ] },
         { "name": "Good Friday",              "rule": { "easter": -2 } },
-        { "name": "ANZAC Day",                "rule": { "fixed": "04-25" }, "observance": "WEEKEND_TO_MONDAY" },
+        { "name": "ANZAC Day",                "periods": [
+            { "rule": { "fixed": "04-25" }, "until": 2013, "observance": "NONE" },
+            { "rule": { "fixed": "04-25" }, "from": 2014, "observance": "WEEKEND_TO_MONDAY" } ] },
         { "name": "Easter Monday",            "rule": { "easter": 1 } },
         { "name": "King's Birthday",          "rule": { "nth": 1, "weekday": "MONDAY", "month": "JUNE" } },
         { "name": "Matariki",                 "dates": [
@@ -18,6 +22,7 @@
             "2040-07-06", "2041-07-19", "2042-07-11", "2043-07-03", "2044-06-24", "2045-07-07",
             "2046-06-29", "2047-07-19", "2048-07-03", "2049-06-25", "2050-07-15", "2051-06-30",
             "2052-06-21" ] },
+        { "name": "Queen Elizabeth II Memorial Day", "rule": { "date": "2022-09-26" } },
         { "name": "Labour Day",               "rule": { "nth": 4, "weekday": "MONDAY", "month": "OCTOBER" } },
         { "name": "Christmas Day",            "rule": { "fixed": "12-25" }, "observance": "WEEKEND_TO_MONDAY" },
         { "name": "Boxing Day",               "rule": { "fixed": "12-26" }, "observance": "WEEKEND_TO_MONDAY" }

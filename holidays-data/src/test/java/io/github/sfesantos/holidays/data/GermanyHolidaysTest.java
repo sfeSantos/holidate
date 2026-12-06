@@ -204,6 +204,23 @@ class GermanyHolidaysTest {
         }
     }
 
+    // 31 October 2017 was a holiday in every Land, once, for the 500th anniversary of the
+    // Reformation: the western Länder and Berlin each added it by their own law or ordinance.
+    @Test
+    void reformationDayIsCommonToEveryLandOnlyIn2017() {
+        var germany = Observed.calendar("DE");
+
+        assertFalse(germany.isHoliday(d(2016, 10, 31)));
+        assertTrue(germany.isHoliday(d(2017, 10, 31)));
+        assertFalse(germany.isHoliday(d(2018, 10, 31)));
+
+        for (var land : List.of("DE-BY", "DE-BE", "DE-HB", "DE-NW", "DE-SN")) {
+            assertTrue(Observed.calendar(land).isHoliday(d(2017, 10, 31)), land);
+        }
+
+        assertFalse(Observed.calendar("DE-BY").isHoliday(d(2018, 10, 31)));
+    }
+
     private static List<LocalDate> with(List<LocalDate> common, LocalDate... extras) {
         return Stream.concat(common.stream(), Stream.of(extras))
                 .sorted()

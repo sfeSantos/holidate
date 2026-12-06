@@ -72,7 +72,68 @@ class SurinameVrijeDagenTest {
 
         assertFalse(suriname.isHoliday(d(2006, 8, 9)));
         assertTrue(suriname.isHoliday(d(2007, 8, 9)));
-        assertFalse(suriname.isHoliday(d(2011, 10, 10)));
-        assertTrue(suriname.isHoliday(d(2012, 10, 10)));
+        // Binnenlandse Zaken press release of 3 October 2011: Dag der Marrons was a day off
+        // on 10 October 2011, by state decree of 21 February 2011.
+        assertFalse(suriname.isHoliday(d(2010, 10, 10)));
+        assertTrue(suriname.isHoliday(d(2011, 10, 10)));
+    }
+
+    // 25 February was a day off again from 2011 by decision of the council of ministers,
+    // entered the decree with S.B. 2012 no. 21 and left it with S.B. 2021 no. 27.
+    @Test
+    void dagVanBevrijdingEnVernieuwingFrom2011To2020() {
+        var suriname = Observed.calendar("SR");
+
+        assertFalse(suriname.isHoliday(d(2010, 2, 25)));
+        assertTrue(suriname.isHoliday(d(2011, 2, 25)));
+        assertTrue(suriname.isHoliday(d(2020, 2, 25)));
+        assertFalse(suriname.isHoliday(d(2021, 2, 25)));
+    }
+
+    // Chinees Nieuwjaar was a day off in 2011, not in 2012, and every year from 2014,
+    // by council of ministers decision; S.B. 2021 no. 27 wrote it into the decree.
+    @Test
+    void chineesNieuwjaarBeforeTheDecreeNamedIt() {
+        var suriname = Observed.calendar("SR");
+
+        assertTrue(suriname.isHoliday(d(2011, 2, 3)));
+        assertFalse(suriname.isHoliday(d(2012, 1, 23)));
+        assertEquals("Chinees Nieuwjaar", suriname.holidayOn(d(2014, 1, 31)).orElseThrow().name());
+        assertEquals("Chinees Nieuwjaar", suriname.holidayOn(d(2019, 2, 5)).orElseThrow().name());
+    }
+
+    // Divali and Ied Ul Adha were first days off in November 2010, by decision of the
+    // president and the government, before S.B. 2012 no. 21.
+    @Test
+    void divaliAndIedUlAdhaStartIn2010() {
+        var suriname = Observed.calendar("SR");
+
+        assertEquals("Divali", suriname.holidayOn(d(2010, 11, 5)).orElseThrow().name());
+        assertEquals("Ied Ul Adha", suriname.holidayOn(d(2010, 11, 16)).orElseThrow().name());
+        assertFalse(suriname.isHoliday(d(2009, 11, 27)));
+    }
+
+    // Notices of Binnenlandse Zaken on gov.sr for 2024, and the ones the press reported:
+    // Ied Ul Fitre on 5 June 2019, not 4 June, and on 25 May 2020, not 24 May.
+    @Test
+    void noticesOfEarlierYears() {
+        var suriname = Observed.calendar("SR");
+
+        assertEquals("Holi-dag", suriname.holidayOn(d(2024, 3, 25)).orElseThrow().name());
+        assertEquals("Ied Ul Adha", suriname.holidayOn(d(2024, 6, 16)).orElseThrow().name());
+        assertEquals("Divali", suriname.holidayOn(d(2023, 11, 12)).orElseThrow().name());
+        assertFalse(suriname.isHoliday(d(2019, 6, 4)));
+        assertEquals("Ied Ul Fitre", suriname.holidayOn(d(2019, 6, 5)).orElseThrow().name());
+        assertFalse(suriname.isHoliday(d(2020, 5, 24)));
+        assertEquals("Ied Ul Fitre", suriname.holidayOn(d(2020, 5, 25)).orElseThrow().name());
+    }
+
+    // Ied Ul Fitre has been in the decree since 1971; before the dated notices it
+    // follows the lunar tables.
+    @Test
+    void iedUlFitreBeforeTheNoticesFollowsTheLunarTables() {
+        var suriname = Observed.calendar("SR");
+
+        assertEquals("Ied Ul Fitre", suriname.holidayOn(d(2011, 8, 30)).orElseThrow().name());
     }
 }

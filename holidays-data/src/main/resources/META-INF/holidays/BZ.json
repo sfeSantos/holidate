@@ -12,14 +12,27 @@
         { "name": "Good Friday",                         "rule": { "easter": -2 } },
         { "name": "Holy Saturday",                       "rule": { "easter": -1 } },
         { "name": "Easter Monday",                       "rule": { "easter": 1 } },
-        { "name": "Labour Day",                          "rule": { "fixed": "05-01" }, "observance": "WEEKEND_TO_MONDAY" },
-        { "name": "Emancipation Day",                    "rule": { "fixed": "08-01" }, "from": 2021 },
+        { "name": "Labour Day", "periods": [
+            { "rule": { "fixed": "05-01" }, "until": 2023 },
+            { "dates": ["2024-04-29"] },
+            { "rule": { "fixed": "05-01" }, "observance": "WEEKEND_TO_MONDAY", "from": 2025 } ] },
+        { "name": "Commonwealth Day",                    "rule": { "weekdayAfter": "MONDAY", "base": "05-20" }, "until": 2021 },
+        { "name": "Emancipation Day", "periods": [
+            { "rule": { "fixed": "08-01" }, "from": 2021, "until": 2022 },
+            { "dates": ["2023-07-31"] },
+            { "rule": { "fixed": "08-01" }, "from": 2024 } ] },
         { "name": "St. George's Caye Day",               "rule": { "fixed": "09-10" } },
+        { "name": "State Funeral of Queen Elizabeth II", "rule": { "date": "2022-09-19" } },
         { "name": "Independence Day",                    "rule": { "fixed": "09-21" } },
-        { "name": "Indigenous People's Resistance Day",  "rule": { "weekdayAfter": "MONDAY", "base": "10-08" } },
+        { "name": "Indigenous People's Resistance Day", "periods": [
+            { "rule": { "weekdayAfter": "MONDAY", "base": "10-08" }, "until": 2020 },
+            { "rule": { "weekdayAfter": "MONDAY", "base": "10-08" }, "from": 2022 } ] },
         { "name": "Garifuna Settlement Day",             "rule": { "fixed": "11-19" } },
         { "name": "Christmas Day",                       "rule": { "fixed": "12-25" } },
-        { "name": "Boxing Day",                          "rule": { "fixed": "12-26" } }
+        { "name": "Boxing Day", "periods": [
+            { "rule": { "fixed": "12-26" }, "until": 2019 },
+            { "dates": ["2020-12-28"] },
+            { "rule": { "fixed": "12-26" }, "from": 2021 } ] }
       ]
     }
   ]

@@ -50,4 +50,13 @@ class EstoniaHolidaysTest {
         assertTrue(estonia.isBusinessDay(d(2026, 12, 23)));
         assertTrue(estonia.isBusinessDay(d(2026, 12, 31)));
     }
+
+    // 24 December became a public holiday by the amendment of 14 April 2005 (RT I 2005, 24, 185).
+    @Test
+    void christmasEveIsAHolidayFrom2005() {
+        var estonia = Observed.calendar("EE");
+
+        assertTrue(estonia.isBusinessDay(d(2004, 12, 24)));
+        assertTrue(estonia.isHoliday(d(2005, 12, 24)));
+    }
 }

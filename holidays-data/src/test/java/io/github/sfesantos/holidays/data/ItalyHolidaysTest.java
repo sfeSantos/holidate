@@ -60,4 +60,14 @@ class ItalyHolidaysTest {
         assertFalse(italy.isHoliday(d(2000, 6, 2)));
         assertTrue(italy.isHoliday(d(2001, 6, 2)));
     }
+
+    // Decreto-legge 5/2011, art. 1: 17 March is a holiday "limitatamente all'anno 2011".
+    @Test
+    void unificationAnniversaryIsAHolidayOnlyIn2011() {
+        var italy = Observed.calendar("IT");
+
+        assertFalse(italy.isHoliday(d(2010, 3, 17)));
+        assertTrue(italy.isHoliday(d(2011, 3, 17)));
+        assertFalse(italy.isHoliday(d(2012, 3, 17)));
+    }
 }

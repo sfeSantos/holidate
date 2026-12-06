@@ -413,4 +413,19 @@ class AustraliaStateHolidaysTest {
         assertEquals("King's Birthday", westernAustralia.holidayOn(d(2029, 6, 11)).orElseThrow().name());
         assertFalse(westernAustralia.isHoliday(d(2028, 9, 25)));
     }
+
+    /**
+     * National Cabinet's one-off public holiday of 22 September 2022 (pm.gov.au, "Commemorating Her Majesty
+     * Queen Elizabeth II"), declared by every state and territory.
+     */
+    @Test
+    void nationalDayOfMourningHappenedOnce() {
+        var australia = Observed.calendar("AU");
+
+        assertEquals("National Day of Mourning for Queen Elizabeth II",
+                australia.holidayOn(d(2022, 9, 22)).orElseThrow().name());
+        assertTrue(Observed.calendar("AU-SA").isHoliday(d(2022, 9, 22)));
+        assertFalse(australia.isHoliday(d(2021, 9, 22)));
+        assertFalse(australia.isHoliday(d(2023, 9, 22)));
+    }
 }

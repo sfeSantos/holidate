@@ -192,4 +192,51 @@ class GovUkBankHolidaysTest {
         assertEquals(d(2026, 7, 12), northernIreland.holidayOn(d(2026, 7, 13)).orElseThrow().original());
         assertEquals(d(2024, 3, 17), northernIreland.holidayOn(d(2024, 3, 18)).orElseThrow().original());
     }
+
+    // Proclamations of 2019 in the London and Edinburgh Gazettes: 8 May in place of 4 May, for VE Day
+    @Test
+    void theEarlyMayBankHolidayOf2020IsFriday8May() {
+        for (var nation : List.of("GB", "GB-ENG", "GB-WLS", "GB-SCT", "GB-NIR")) {
+            var calendar = Observed.calendar(nation);
+
+            assertFalse(calendar.isHoliday(d(2020, 5, 4)));
+            assertEquals("Early May bank holiday", calendar.holidayOn(d(2020, 5, 8)).orElseThrow().name());
+            assertTrue(calendar.isHoliday(d(2019, 5, 6)));
+            assertTrue(calendar.isHoliday(d(2021, 5, 3)));
+        }
+    }
+
+    // Jubilee proclamations: the spring bank holiday moves to June and an extra day sits beside it
+    @Test
+    void aJubileeMovesTheSpringBankHolidayAndAddsADay() {
+        var base = Observed.calendar("GB");
+
+        assertEquals("Golden Jubilee bank holiday", base.holidayOn(d(2002, 6, 3)).orElseThrow().name());
+        assertEquals("Spring bank holiday", base.holidayOn(d(2002, 6, 4)).orElseThrow().name());
+        assertFalse(base.isHoliday(d(2002, 5, 27)));
+        assertEquals("Spring bank holiday", base.holidayOn(d(2012, 6, 4)).orElseThrow().name());
+        assertEquals("Diamond Jubilee bank holiday", base.holidayOn(d(2012, 6, 5)).orElseThrow().name());
+        assertFalse(base.isHoliday(d(2012, 5, 28)));
+        assertEquals("Spring bank holiday", base.holidayOn(d(2022, 6, 2)).orElseThrow().name());
+        assertEquals("Platinum Jubilee bank holiday", base.holidayOn(d(2022, 6, 3)).orElseThrow().name());
+        assertFalse(base.isHoliday(d(2022, 5, 30)));
+        assertTrue(base.isHoliday(d(2003, 5, 26)));
+        assertTrue(base.isHoliday(d(2013, 5, 27)));
+        assertTrue(base.isHoliday(d(2023, 5, 29)));
+    }
+
+    // GOV.UK lists 2022 and 2023 for all three divisions; the 2011 wedding had a proclamation for each
+    @Test
+    void theOneOffBankHolidaysAreSharedByTheFourNations() {
+        for (var nation : List.of("GB", "GB-ENG", "GB-WLS", "GB-SCT", "GB-NIR")) {
+            var calendar = Observed.calendar(nation);
+
+            assertTrue(calendar.isHoliday(d(2011, 4, 29)));
+            assertTrue(calendar.isHoliday(d(2022, 9, 19)));
+            assertTrue(calendar.isHoliday(d(2023, 5, 8)));
+            assertFalse(calendar.isHoliday(d(2012, 4, 30)));
+            assertFalse(calendar.isHoliday(d(2023, 9, 19)));
+            assertFalse(calendar.isHoliday(d(2024, 5, 8)));
+        }
+    }
 }

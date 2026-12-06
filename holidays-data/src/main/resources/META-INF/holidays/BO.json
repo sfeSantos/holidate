@@ -7,14 +7,16 @@
       "holidays": [
         { "name": "Año Nuevo",                                  "rule": { "fixed": "01-01" } },
         { "name": "Día de la Creación del Estado Plurinacional de Bolivia", "periods": [
-            { "dates": ["2025-01-22", "2026-01-23"] },
+            { "rule": { "fixed": "01-22" }, "from": 2010, "until": 2025 },
+            { "dates": ["2026-01-23"] },
             { "rule": { "fixed": "01-22" }, "from": 2027 } ] },
         { "name": "Lunes de Carnaval",                          "rule": { "easter": -48 } },
         { "name": "Martes de Carnaval",                         "rule": { "easter": -47 } },
         { "name": "Viernes Santo",                              "rule": { "easter": -2 } },
         { "name": "Día del Trabajo",                            "rule": { "fixed": "05-01" } },
+        { "name": "Día del Trabajo (feriado adicional)",        "dates": ["2012-04-30", "2014-05-02"] },
         { "name": "Corpus Christi",                             "rule": { "easter": 60 } },
-        { "name": "Año Nuevo Andino Amazónico Chaqueño",        "rule": { "fixed": "06-21" } },
+        { "name": "Año Nuevo Andino Amazónico Chaqueño",        "rule": { "fixed": "06-21" }, "from": 2009 },
         { "name": "Día de la Independencia de Bolivia",         "rule": { "fixed": "08-06" } },
         { "name": "Día de Todos los Difuntos",                  "rule": { "fixed": "11-02" } },
         { "name": "Navidad",                                    "rule": { "fixed": "12-25" } },

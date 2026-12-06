@@ -77,4 +77,61 @@ class GuyanaPublicHolidaysTest {
         assertFalse(guyana.isHoliday(d(2025, 9, 4)));
         assertTrue(guyana.isHoliday(d(2025, 9, 5)));
     }
+
+    // National Assembly resolution of 29 April 2004: the first Arrival Day holiday was 5 May 2004.
+    @Test
+    void arrivalDayStartsIn2004() {
+        var guyana = Observed.calendar("GY");
+
+        assertFalse(guyana.isHoliday(d(2003, 5, 5)));
+        assertTrue(guyana.isHoliday(d(2004, 5, 5)));
+    }
+
+    // Section 3(1) of the Act: when Christmas Day is a Sunday it moves to the Monday and
+    // 26 December to the Tuesday, as the Government announced for 2022.
+    @Test
+    void christmasOnSundayGivesMondayAndTuesday() {
+        var guyana = Observed.calendar("GY");
+
+        assertEquals("Christmas Day", guyana.holidayOn(d(2022, 12, 26)).orElseThrow().name());
+        assertEquals("Boxing Day", guyana.holidayOn(d(2022, 12, 27)).orElseThrow().name());
+        assertEquals("Boxing Day", guyana.holidayOn(d(2033, 12, 27)).orElseThrow().name());
+        assertTrue(guyana.isBusinessDay(d(2023, 12, 27)));
+    }
+
+    // Polling days declared public holidays under section 6: 2006 and 2011 as Stabroek News
+    // reported them, 2015 by the Ministry's notice, 2020 in the Gazette of 27 February 2020.
+    @Test
+    void pollingDaysWereHolidays() {
+        var guyana = Observed.calendar("GY");
+
+        assertTrue(guyana.isHoliday(d(2006, 8, 28)));
+        assertTrue(guyana.isHoliday(d(2011, 11, 28)));
+        assertTrue(guyana.isHoliday(d(2015, 5, 11)));
+        assertTrue(guyana.isHoliday(d(2020, 3, 2)));
+    }
+
+    // Gazette notices under sections 3(1) and 3(2): Phagwah 17 March 2014, Deepavali
+    // 10 November 2015, Eid-ul-Adha 24 September 2015, Youman Nabi 10 November 2019
+    // with the Monday after, Deepavali 12 November 2023 with the Monday after.
+    @Test
+    void gazettedFestivalsOfEarlierYears() {
+        var guyana = Observed.calendar("GY");
+
+        assertEquals("Phagwah", guyana.holidayOn(d(2014, 3, 17)).orElseThrow().name());
+        assertEquals("Deepavali", guyana.holidayOn(d(2015, 11, 10)).orElseThrow().name());
+        assertFalse(guyana.isHoliday(d(2015, 11, 11)));
+        assertEquals("Eid-ul-Adha", guyana.holidayOn(d(2015, 9, 24)).orElseThrow().name());
+        assertEquals(d(2019, 11, 10), guyana.holidayOn(d(2019, 11, 11)).orElseThrow().original());
+        assertEquals(d(2023, 11, 12), guyana.holidayOn(d(2023, 11, 13)).orElseThrow().original());
+    }
+
+    // Before the dated entries start, the two Islamic days follow the lunar tables.
+    @Test
+    void islamicDaysBeforeTheNoticesFollowTheLunarTables() {
+        var guyana = Observed.calendar("GY");
+
+        assertEquals("Eid-ul-Adha", guyana.holidayOn(d(2009, 11, 27)).orElseThrow().name());
+        assertEquals("Youman Nabi", guyana.holidayOn(d(2006, 4, 10)).orElseThrow().name());
+    }
 }

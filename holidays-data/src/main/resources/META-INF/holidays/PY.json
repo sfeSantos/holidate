@@ -5,27 +5,57 @@
       "weekend": ["SATURDAY", "SUNDAY"],
       "holidays": [
         { "name": "Año Nuevo",                                     "rule": { "fixed": "01-01" } },
-        { "name": "Día de los Héroes de la Patria",                "rule": { "nth": 1, "weekday": "MONDAY", "month": "MARCH" } },
+        { "name": "Día de los Héroes de la Patria", "periods": [
+            { "rule": { "fixed": "03-01" }, "until": 2012 },
+            { "dates": ["2013-03-04"] },
+            { "rule": { "fixed": "03-01" }, "from": 2014, "until": 2015 },
+            { "dates": ["2016-02-29", "2017-02-27", "2018-02-26", "2019-03-04"] },
+            { "rule": { "fixed": "03-01" }, "from": 2020, "until": 2021 },
+            { "dates": ["2022-02-28", "2023-02-27"] },
+            { "rule": { "fixed": "03-01" }, "from": 2024, "until": 2024 },
+            { "dates": ["2025-03-03", "2026-03-02"] },
+            { "rule": { "fixed": "03-01" }, "from": 2027 } ] },
         { "name": "Jueves Santo",                                  "rule": { "easter": -3 } },
         { "name": "Viernes Santo",                                 "rule": { "easter": -2 } },
-        { "name": "Día de los Trabajadores",                       "rule": { "fixed": "05-01" } },
-        { "name": "Día de la Independencia Nacional (14 de mayo)", "rule": { "fixed": "05-14" } },
+        { "name": "Día de los Trabajadores", "periods": [
+            { "rule": { "fixed": "05-01" }, "until": 2021 },
+            { "dates": ["2022-05-02"] },
+            { "rule": { "fixed": "05-01" }, "from": 2023 } ] },
+        { "name": "Día de la Independencia Nacional (14 de mayo)", "periods": [
+            { "dates": ["2011-05-14"] },
+            { "rule": { "fixed": "05-14" }, "from": 2012 } ] },
         { "name": "Día de la Independencia Nacional (15 de mayo)", "rule": { "fixed": "05-15" } },
         { "name": "Día de la Paz del Chaco", "periods": [
-            { "rule": { "date": "2025-06-16" } },
+            { "rule": { "fixed": "06-12" }, "until": 2012 },
+            { "dates": ["2013-06-10", "2014-06-16"] },
+            { "rule": { "fixed": "06-12" }, "from": 2015, "until": 2017 },
+            { "dates": ["2018-06-11", "2019-06-17"] },
+            { "rule": { "fixed": "06-12" }, "from": 2020, "until": 2023 },
+            { "dates": ["2024-06-10", "2025-06-16"] },
             { "rule": { "fixed": "06-12" }, "from": 2026 } ] },
         { "name": "Día de la Jura de la Constitución Nacional", "periods": [
             { "rule": { "date": "2026-06-22" } },
             { "rule": { "fixed": "06-20" }, "from": 2027 } ] },
         { "name": "Día de la Fundación de Asunción",               "rule": { "fixed": "08-15" } },
         { "name": "Día de la Batalla de Boquerón", "periods": [
-            { "dates": ["2025-09-29", "2026-09-28"] },
+            { "rule": { "fixed": "09-29" }, "from": 1995, "until": 2014 },
+            { "dates": ["2015-09-28", "2016-10-03", "2017-10-02"] },
+            { "rule": { "fixed": "09-29" }, "from": 2018, "until": 2020 },
+            { "dates": ["2021-09-27", "2022-10-03"] },
+            { "rule": { "fixed": "09-29" }, "from": 2023, "until": 2023 },
+            { "dates": ["2024-09-30"] },
+            { "rule": { "fixed": "09-29" }, "from": 2025, "until": 2025 },
+            { "dates": ["2026-09-28"] },
             { "rule": { "fixed": "09-29" }, "from": 2027 } ] },
         { "name": "Día de la Virgen de Caacupé",                   "rule": { "fixed": "12-08" } },
         { "name": "Día de la Navidad",                             "rule": { "fixed": "12-25" } },
+        { "name": "Feriado nacional (16 de mayo de 2011)",         "rule": { "date": "2011-05-16" } },
+        { "name": "Feriado nacional (10 de julio de 2015)",        "rule": { "date": "2015-07-10" } },
+        { "name": "Feriado nacional (11 de julio de 2015)",        "rule": { "date": "2015-07-11" } },
         { "name": "Feriado nacional (5 de setiembre de 2025)",     "rule": { "date": "2025-09-05" } },
         { "name": "Feriado nacional (26 de diciembre de 2025)",    "rule": { "date": "2025-12-26" } },
-        { "name": "Feriado nacional (30 de junio de 2026)",        "rule": { "date": "2026-06-30" } }
+        { "name": "Feriado nacional (30 de junio de 2026)",        "rule": { "date": "2026-06-30" } },
+        { "name": "Feriado nacional (7 de diciembre de 2026)",     "rule": { "date": "2026-12-07" } }
       ]
     }
   ]

@@ -4,8 +4,9 @@ import io.github.sfesantos.holidays.Layer;
 
 /**
  * The layer of {@code NL.json} as a Java constant: the official holidays the
- * Rijksoverheid lists. Koningsdag is exact from 2025 on except when 27 April
- * is a Sunday (2031, 2036): the real day is then the Saturday before.
+ * Rijksoverheid lists. Koningsdag is on the Saturday before when its date is a
+ * Sunday; those years are written out as dates up to 2042, so 2053 is the
+ * first year the layer is a day late.
  */
 public final class Netherlands {
 

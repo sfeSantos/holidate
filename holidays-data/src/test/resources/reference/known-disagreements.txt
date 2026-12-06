@@ -1,0 +1,276 @@
+# The reviewed differences between the country packs and the reference dates.
+# The official sources stay the authority: a line here says why a difference
+# is not a pack error, or names the issue that tracks it. A reason that starts
+# with "unverified:" marks a difference no official source could settle.
+#
+# layer | side | years | day | reason
+#
+# side   the side that has the date: pack or reference
+# years  one year, or first..last
+# day    MM-DD, or * for any day, or text the holiday name on that side contains
+
+# AR
+AR | reference | 2000 | 04-02 | not a feriado in 2000: the Malvinas feriado was 10 June (Ley 22.769 with Decreto 901/84) until Ley 25.370, published 21 December 2000, moved it to 2 April from 2001
+AR | reference | 2003 | 10-12 | Decreto 810/2003 moved the 12 October feriado, a Sunday, to Monday 13 October for that year; the reference misses the decree
+AR | pack | 2003 | 10-13 | Decreto 810/2003 moved the 12 October feriado, a Sunday, to Monday 13 October for that year; the reference misses the decree
+AR | reference | 2011..2040 | Maundy Thursday | Jueves Santo is a día no laborable, not a feriado (Decreto 1584/2010 art. 1, Ley 27.399 art. 1); the pack keeps it as OBSERVANCE
+AR | reference | 2018..2019 | Bridge Public Holiday | Decreto 923/2017 set the 2018 and 2019 tourism days as días no laborables, optional for the employer, not feriados; OBSERVANCE in the pack
+AR | reference | 2025..2026 | Bridge Public Holiday | the 2025 and 2026 tourism days are días no laborables, not feriados, in the official calendar; OBSERVANCE in the pack
+AR | reference | 2025 | 10-12 | the official 2025 calendar moved the Sunday 12 October feriado to Friday 10 October; the reference keeps it on the Sunday
+AR | pack | 2025 | 10-10 | the official 2025 calendar moved the Sunday 12 October feriado to Friday 10 October; the reference keeps it on the Sunday
+AR | pack | 2028..2040 | Güemes | Ley 27.399 art. 6 leaves a feriado trasladable alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
+AR | reference | 2028..2040 | Güemes | 17 June on a Saturday or Sunday stays, and on a Friday the reference keeps it as the 2022 calendar did, where the pack rule lands on Belgrano's 20 June: needs a weekday table observance, #76
+AR | pack | 2030..2036 | San Martín | Ley 27.399 art. 6 leaves 17 August alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
+AR | reference | 2030..2036 | San Martín | Ley 27.399 art. 6 leaves 17 August alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
+AR | pack | 2030..2036 | Diversidad Cultural | Ley 27.399 art. 6 leaves 12 October alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
+AR | reference | 2030..2036 | Cultural Diversity | Ley 27.399 art. 6 leaves 12 October alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
+AR | pack | 2032..2039 | Soberanía | Ley 27.399 art. 6 leaves 20 November alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
+AR | reference | 2032..2039 | Sovereignty | Ley 27.399 art. 6 leaves 20 November alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
+
+# AU
+AU | pack | 2000..2040 | New Year's Day | the reference lists no substitute days at country level; every state and territory adds or moves to the Monday by statute, state history in #84
+AU | pack | 2000..2040 | Australia Day | the reference lists no substitute days at country level; every state and territory moves a weekend Australia Day to the Monday
+AU | pack | 2000..2040 | Christmas Day | the reference lists no substitute days at country level; the state and territory acts add a weekday for a weekend Christmas Day, state history in #84
+AU | pack | 2000..2040 | Boxing Day | the reference lists no substitute days at country level; the state and territory acts add or move to a weekday for a weekend Boxing Day, state history in #84
+
+# BE
+BE | reference | 2000..2040 | Easter Sunday | not one of the ten holidays of Article 1 of the Royal Decree of 18 April 1974, which names Easter Monday only; it is a Sunday in any case
+BE | reference | 2000..2040 | Pentecost | not one of the ten holidays of Article 1 of the Royal Decree of 18 April 1974, which names Whit Monday only; it is a Sunday in any case
+
+# BO
+BO | reference | 2020..2040 | National Dignity Day | Ley 424 of 2013 makes 17 October a commemoration with no suspension of activities; it is not in the list of Decreto Supremo 2750 nor in the 2026 calendar of Decreto Supremo 5521
+BO | pack | 2025..2036 | Día de Todos los Difuntos | Decreto Supremo 5483 of 29 October 2025 took 2 November out of the exceptions to the Sunday to Monday move, later than the reference's rule
+BO | pack | 2026 | 01-23 | Decreto Supremo 5521 article 4 moved the holiday of Thursday 22 January 2026 to Friday 23 January
+BO | reference | 2026 | 01-22 | Decreto Supremo 5521 article 5 lists 22 January 2026 as a day with no suspension of activities, the holiday moved to the 23rd
+BO | pack | 2025..2026 | Feriado nacional | one-off holidays of Decreto Supremo 5438, 5506, 5510 and 5521, which the reference does not have
+
+# BZ
+BZ | pack | 2020 | 12-28 | the Press Office notice for 2020 gives Monday 28 December as Boxing Day, in lieu of Saturday 26 December
+BZ | reference | 2020 | 12-26 | the Press Office notice for 2020 keeps Boxing Day on Monday 28 December, not on Saturday 26 December
+BZ | pack | 2022 | 09-19 | one-off public and bank holiday for the state funeral of Queen Elizabeth II, Cabinet Brief of 15 September 2022, missing from the reference
+BZ | pack | 2025 | 03-12 | one-off holiday for the general election, notice of 11 February 2025 under section 9 of the Holidays Act, missing from the reference
+BZ | reference | 2021 | 10-11 | the Press Office notice for 2021 (PR328, 10 June 2021) lists no October holiday: Pan American Day was dropped and Indigenous Peoples' Resistance Day starts in the 2022 notice
+BZ | pack | 2024 | 04-29 | the Press Office notice for 2024 gives Monday 29 April as Labour Day, in lieu of Wednesday 1 May
+BZ | reference | 2024 | 05-01 | the Press Office notice for 2024 moved Labour Day to Monday 29 April
+BZ | pack | 2027..2038 | Labour Day | the Press Office notice for 2027 (PR271-26) moves Labour Day from Saturday 1 May to Monday 3 May, and the pack keeps that for later Saturdays, the reference leaves it on the Saturday
+BZ | pack | 2024..2040 | Emancipation Day | the Press Office notices for 2024 and 2025 keep Emancipation Day on Thursday and Friday 1 August, only the 2023 notice moved it to a Monday
+BZ | reference | 2024..2040 | Emancipation Day (observed) | the reference moves 1 August to a Monday as the 2023 notice did, the notices for 2024 and 2025 do not
+BZ | pack | 2024..2030 | 03-11 | the Press Office notice for 2024 gives Monday 11 March as National Heroes and Benefactors Day, in lieu of Saturday 9 March
+BZ | reference | 2024..2030 | 03-09 | the reference leaves 9 March on a Saturday, the 2024 notice moves it to Monday 11 March
+BZ | pack | 2024..2030 | 10-14 | the Press Office notice for 2024 gives Monday 14 October as Indigenous Peoples' Resistance Day, in lieu of Saturday 12 October
+BZ | reference | 2024..2030 | 10-12 | the reference leaves 12 October on a Saturday, the 2024 notice moves it to Monday 14 October
+BZ | pack | 2002..2019 | 03-11 | unverified: the reference leaves 9 March on the Saturday in 2002, 2013 and 2019, the pack moves it to the Monday as the 2024 notice does, no official list for those years was found
+BZ | reference | 2002..2019 | 03-09 | unverified: same Saturday case of 9 March in 2002, 2013 and 2019, seen from the reference side
+BZ | pack | 2002..2019 | 10-14 | unverified: the reference leaves 12 October on the Saturday in 2002, 2013 and 2019, the pack moves it to the Monday as the 2024 notice does, no official list for those years was found
+BZ | reference | 2002..2019 | 10-12 | unverified: same Saturday case of 12 October in 2002, 2013 and 2019, seen from the reference side
+BZ | pack | 2003..2014 | 05-26 | unverified: the reference leaves Commonwealth Day on Saturday 24 May in 2003, 2008 and 2014, the pack moves it to the Monday like the other section 3(3) days, no official list for those years was found
+BZ | reference | 2003..2014 | 05-24 | unverified: same Saturday case of 24 May in 2003, 2008 and 2014, seen from the reference side
+
+# CA
+CA | pack | 2000..2040 | Canada Day | Holidays Act (R.S.C. 1985, c. H-5) section 2(2): when July 1 is a Sunday, July 2 is the legal holiday; the reference keeps the Sunday only
+CA | reference | 2000..2040 | New Year's Day (observed) | substitute of the Canada Labour Code, which binds federally regulated employers only; the provincial laws the country layer follows keep the day on its date
+CA | reference | 2000..2040 | Christmas Day (observed) | substitute of the Canada Labour Code, which binds federally regulated employers only; the provincial laws the country layer follows keep the day on its date
+
+# CL
+CL | reference | 2028..2040 | National Indigenous Peoples Day | Ley 21.357 sets the day of the winter solstice, which needs a solstice rule, #79; the pack lists the years up to 2027
+
+# CR
+CR | pack | 2000..2040 | Virgen de los Ángeles | 2 August is a holiday of article 148 of the Código de Trabajo whose pay is not mandatory, the reference leaves the days of that class out of its public list
+CR | pack | 2022..2040 | Persona Negra | 31 August is a holiday of article 148 since Ley 10050, with pay not mandatory, the reference leaves the days of that class out of its public list
+CR | pack | 2020..2040 | Abolición del Ejército | 1 December is a holiday of article 148 since Ley 9803, with pay not mandatory, the reference leaves the days of that class out of its public list
+CR | pack | 2024 | 07-25 | Ley 10438 took 25 July 2024 out of the Ley 9875 move, the MTSS release CP-029-2024 keeps it on Thursday 25 July
+CR | reference | 2024 | 07-29 | the reference still applies the original Ley 9875 move of 25 July 2024, which Ley 10438 repealed
+CR | pack | 2024 | 08-15 | Ley 10396 took 15 August 2024 out of the Ley 9875 move, the MTSS release CP-034-2024 keeps it on Thursday 15 August
+CR | reference | 2024 | 08-19 | the reference still applies the original Ley 9875 move of 15 August 2024, which Ley 10396 repealed
+
+# EC
+EC | pack | 2025..2026 | Suspensión de la jornada laboral | one-off suspensions of work without recovery by executive decree (474 and 172 for 2025; 249, 354, 431 and 507 for 2026), which the reference does not carry
+EC | pack | 2016 | 12-26 | the 2016 reform of article 65 was in force from 20 December 2016 and moved Christmas, a Sunday, to Monday 26 December; the reference starts the moves in 2017
+EC | reference | 2000..2016 | Carnival | before the 2016 reform Carnival was a recoverable rest day set by executive decree (Decreto 858 for 2016), not a day of rest of article 65
+EC | reference | 2018 | 04-30 | by presidential decree of 26 April 2018 the holiday stayed on Tuesday 1 May and Monday 30 April was a recoverable bridge day
+EC | reference | 2017..2030 | 05-01 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
+EC | reference | 2017..2030 | 05-24 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
+EC | reference | 2017..2030 | 08-10 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
+EC | reference | 2017..2030 | 10-09 | original date of a holiday the law moved from midweek to Monday or Friday; the pack lists the moved day as a date and cannot mark it as moved, #76
+EC | reference | 2017..2030 | 11-02 | original date of a holiday moved with the 2 and 3 November pair; the pack lists the moved day as a date and cannot mark it as moved, #76
+EC | reference | 2017..2030 | 11-03 | original date of a holiday moved with the 2 and 3 November pair; the pack lists the moved day as a date and cannot mark it as moved, #76
+EC | reference | 2031..2040 | Labor Day (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
+EC | reference | 2031..2040 | The Battle of Pichincha (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
+EC | reference | 2031..2040 | Declaration of Independence of Quito (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
+EC | reference | 2031..2040 | Independence of Guayaquil (observed) | Tuesday to Monday and Wednesday or Thursday to Friday needs a weekday table observance, #76
+EC | reference | 2031..2040 | All Souls' Day (observed) | 2 and 3 November move as a pair, which needs a weekday table observance that knows the adjacent holiday, #76 and #77
+EC | reference | 2031..2040 | Independence of Cuenca (observed) | 2 and 3 November move as a pair, which needs a weekday table observance that knows the adjacent holiday, #76 and #77
+EC | reference | 2027..2040 | Christmas Day (observed) | the government calendar for 2025 to 2030 keeps 25 December on its date on a weekend (Saturday 25 December 2027 is not moved); the reference still moves it
+EC | reference | 2027..2040 | New Year's Day (observed) | the government calendar for 2025 to 2030 keeps 1 January on its date on a weekend (Saturday 1 January 2028 is not moved); the reference still moves it
+
+# ES
+ES | pack | 2008..2040 | Año Nuevo | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Epifanía del Señor | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Fiesta del Trabajo | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Asunción de la Virgen | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Fiesta Nacional de España | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Todos los Santos | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Día de la Constitución | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Inmaculada Concepción | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+ES | pack | 2008..2040 | Navidad | falls on a Sunday in these years: the pack keeps the holiday on its date from art. 45.1 of Real Decreto 2001/1983, the reference drops it as the yearly BOE annex does, and the Monday rest is each autonomous community's choice
+
+# FI
+FI | reference | 2000..2040 | Christmas Eve | not a statutory holiday: a customary day off under collective agreements, so the pack has Jouluaatto as an OBSERVANCE
+FI | reference | 2000..2040 | Midsummer Eve | not a statutory holiday: a customary day off under collective agreements, so the pack has Juhannusaatto as an OBSERVANCE
+
+# FR
+FR | pack | 2005..2007 | Lundi de Pentecôte | stayed a legal holiday: loi 2004-626 made it the default journée de solidarité but did not amend the list of Code du travail article L222-1 (Cass. crim. 10 May 2006, no. 05-86.744); the reference drops it for these years
+
+# GT
+GT | reference | 2000..2040 | Assumption Day | 15 August is the local feast of Guatemala City only: article 127 of the Código de Trabajo gives each locality its own feast day, so it is not a national holiday
+GT | pack | 2011..2016 | Día del Ejército | the original article 2 of Decreto 42-2010 moved a Tuesday holiday to the Monday before and a Wednesday or Thursday one to the Friday after, the Ministerio de Trabajo applied it to 30 June in 2011, 2015 and 2016
+GT | reference | 2011..2016 | Army Day | the reference ignores Decreto 42-2010 before its 2018 reform and keeps 30 June in 2011, 2015 and 2016
+
+# GY
+GY | pack | 2004..2018 | Arrival Day | a public holiday since 5 May 2004 (National Assembly resolution of 29 April 2004), appointed each year under section 6, for example by the Gazette notice for 5 May 2014; the reference starts it at the oldest notice it found, 2019
+GY | pack | 2000..2015 | CARICOM Day | appointed each year under section 6 of the Act, not listed in it (Parliament indexes such notices for 2001, 2002 and 2005; Kaieteur News reports the holiday in 2010 and 2011); the reference starts it at the oldest notice it found, 2016
+GY | pack | 2000..2015 | Independence Day | appointed each year under section 6 of the Act, not listed in it (Parliament indexes the 2005 notice for Arrival Day and Independence Day); the reference starts it at the oldest notice it found, 2016
+GY | pack | 2019..2030 | Independence Day | the notice gives the Monday when 26 May is a Sunday (Gazette of 20 May 2019 for 27 May 2019); the reference does not move it
+GY | pack | 2000..2015 | Emancipation Day | kept on 1 August by a yearly section 6 notice (Freedom Day notice of 2005 in the Parliament index, notice for 1 August 2010, press of 2012 to 2015); the reference reads the statutory first Monday in August until 2015
+GY | reference | 2000..2015 | Commonwealth Day | the first Monday in August stands in the Act but the Minister substitutes 1 August, Emancipation Day, by a yearly section 6 notice
+GY | pack | 2006..2025 | General and Regional Elections | polling day was declared a public holiday in 2006, 2011, 2015 and 2025; the reference has only the 2020 one
+GY | pack | 2003..2031 | Republic Day | the notice gives the Monday when 23 February is a Sunday (Gazette of 8 February 2020 for 24 February 2020, the same in 2025); the reference does not move it
+GY | reference | 2004..2038 | Day After Christmas (observed) | section 3 moves 26 December only off a Sunday, to the Monday, or to the Tuesday when Christmas is the Sunday; the reference also moves Saturdays and adds 28 December, which the 2026 and 2027 ministry lists do not have
+GY | reference | 2000..2039 | New Year's Day (observed) | section 3 names the first week-day of January, and a Saturday is a week-day, so 1 January on a Saturday gives no Monday
+GY | pack | 2015..2018 | Deepavali | Gazette notice for 10 November 2015 and the Minister's lists for 29 October 2016, 18 October 2017 and 6 November 2018; the reference has the day some Hindu bodies kept, one later
+GY | reference | 2015..2018 | Diwali | Gazette notice for 10 November 2015 and the Minister's lists for 29 October 2016, 18 October 2017 and 6 November 2018; the reference has the day some Hindu bodies kept, one later
+GY | pack | 2027 | Deepavali | the ministry list for 2027 has 28 October; the reference computes 29 October
+GY | reference | 2027 | Diwali | the ministry list for 2027 has 28 October; the reference computes 29 October
+GY | pack | 2020 | Phagwah | Phagwah 2020 was kept on Monday 9 March (Guyana Times of 9 March, Kaieteur News of 10 March 2020); the reference has 10 March
+GY | reference | 2020 | Holi | Phagwah 2020 was kept on Monday 9 March (Guyana Times of 9 March, Kaieteur News of 10 March 2020); the reference has 10 March
+GY | reference | 2001..2009 | Holi | Phagwah is gazetted each year; the notices before 2010 were not found and the pack has no Hindu lunisolar rule to compute it, #79
+GY | reference | 2001..2010 | Diwali | Deepavali is gazetted each year; the notices before 2011 were not found and the pack has no Hindu lunisolar rule to compute it, #79
+GY | reference | 2028..2035 | Holi | gazetted each year, and the pack has no Hindu lunisolar rule to project it, #79
+GY | reference | 2028..2035 | Diwali | gazetted each year, and the pack has no Hindu lunisolar rule to project it, #79
+GY | pack | 2000..2010 | Eid-ul-Adha | unverified: no notice found for these years, so the pack uses the tabular date (the one announced for 27 November 2009); the reference claims a day later in 2000, 2001, 2003 and 2008 to 2010
+GY | reference | 2000..2010 | Eid al-Adha | unverified: no notice found for these years, so the pack uses the tabular date (the one announced for 27 November 2009); the reference claims a day later in 2000, 2001, 2003 and 2008 to 2010
+GY | pack | 2000..2006 | Youman Nabi | unverified: no notice found for these years, so the pack uses the tabular date; the reference claims a day later in 2000, 2003, 2004 and 2006
+GY | reference | 2000..2006 | Prophet's Birthday | unverified: no notice found for these years, so the pack uses the tabular date; the reference claims a day later in 2000, 2003, 2004 and 2006
+GY | pack | 2010 | Youman Nabi | the CIOG announced Saturday 27 February 2010 as the national holiday (Kaieteur News, 16 February 2010); the reference has 26 February
+GY | reference | 2010 | Prophet's Birthday | the CIOG announced Saturday 27 February 2010 as the national holiday (Kaieteur News, 16 February 2010); the reference has 26 February
+GY | pack | 2013..2017 | Eid-ul-Adha | the press reports the holiday on 16 October 2013, 12 September 2016 and 1 September 2017; the reference is a day off in each
+GY | reference | 2013..2017 | Eid al-Adha | the press reports the holiday on 16 October 2013, 12 September 2016 and 1 September 2017; the reference is a day off in each
+GY | reference | 2015 | 01-03 | unverified: Youman Nabi fell twice in 2015 and the pack holds one date a year, the gazetted 24 December; the press dates the first one 4 January, the reference claims 3 January
+GY | pack | 2018 | Youman Nabi | the 2018 ministry list and Guyana Times have the holiday on 20 November 2018; the reference has 21 November
+GY | reference | 2018 | Prophet's Birthday | the 2018 ministry list and Guyana Times have the holiday on 20 November 2018; the reference has 21 November
+GY | pack | 2026..2039 | Eid-ul-Adha | 2026 follows the ministry list, later years are not gazetted yet: the pack uses the tabular date and the reference adds a day to it
+GY | reference | 2026..2039 | Eid al-Adha | 2026 follows the ministry list, later years are not gazetted yet: the pack uses the tabular date and the reference adds a day to it
+GY | pack | 2026..2039 | Youman Nabi | 2026 follows the Minister's notice, later years are not gazetted yet: the pack uses the tabular date and the reference adds a day to it
+GY | reference | 2026..2039 | Prophet's Birthday | 2026 follows the Minister's notice, later years are not gazetted yet: the pack uses the tabular date and the reference adds a day to it
+
+# HU
+HU | reference | 2001..2026 | Day off | rest days swapped with working Saturdays by a yearly ministerial decree, not public holidays under section 102 (1) of the Labour Code, out of the pack's scope
+HU | reference | 2000..2040 | Easter | Easter Sunday is not in the list of section 102 (1) of the Labour Code, the law only applies the holiday scheduling rules to it
+HU | reference | 2000..2040 | Pentecost | Whit Sunday is not in the list of section 102 (1) of the Labour Code, the law only applies the holiday scheduling rules to it
+
+# IE
+IE | pack | 2001 | 09-14 | National Day of Mourning, prescribed as a public holiday by S.I. No. 419 of 2001; the reference files it under 2011
+IE | reference | 2011 | 09-14 | the reference has the 2001 National Day of Mourning in the wrong year: S.I. No. 419 of 2001 prescribes 14 September 2001 and nothing was prescribed for 2011
+
+# IT
+IT | reference | 2000..2040 | Easter Sunday | Legge 260/1949 art. 2 names "tutte le domeniche" and not Easter Sunday, so the pack leaves Sundays to the weekend
+IT | reference | 2000..2040 | National Unity Day | Legge 54/1977 art. 1 moved the celebration to the first Sunday of November and 4 November stopped being a holiday, the reference lists that Sunday
+IT | reference | 2000 | 06-04 | Republic Day was celebrated on the first Sunday of June under Legge 54/1977 until Legge 336/2000 put it back on 2 June from 2001, the reference lists that Sunday
+
+# LI
+LI | reference | 2000..2040 | Candlemas | not in Art. 18 Abs. 2 of the Arbeitsgesetz (unchanged since LGBl. 1986 Nr. 85), a customary day off and not a statutory holiday
+LI | reference | 2000..2040 | Saint Joseph | not in Art. 18 Abs. 2 of the Arbeitsgesetz (unchanged since LGBl. 1986 Nr. 85), a customary day off and not a statutory holiday
+LI | reference | 2000..2040 | Easter Sunday | Art. 18 Abs. 2 of the Arbeitsgesetz names Ostermontag only, the Sunday is covered by the Sunday rest of Abs. 1
+LI | reference | 2000..2040 | Pentecost | Art. 18 Abs. 2 of the Arbeitsgesetz names Pfingstmontag only, the Sunday is covered by the Sunday rest of Abs. 1
+
+# LT
+LT | reference | 2003 | 06-24 | the Labour Code amendment IX-1656 that added 24 June was adopted on 26 June 2003 and published on 16 July 2003, so the first day off was in 2004
+LT | reference | 2000..2010 | 12-24 | Christmas Eve became a day off by the Labour Code amendment adopted in December 2010, in force from 2011
+
+# LV
+LV | reference | 2001..2026 | Day off | working days moved by a yearly Cabinet order, not holidays under article 1 of the law, out of the pack's scope
+LV | pack | 2018 | 07-08 | the Song and Dance Festival closing day is itself a holiday under article 1 and the Monday is the extra day off, the reference lists only the Monday
+LV | pack | 2023 | 07-09 | the Song and Dance Festival closing day is itself a holiday under article 1 and the Monday is the extra day off, the reference lists only the Monday
+LV | pack | 2028 | Dziesmu un deju | the 2028 festival closes on 9 July by Cabinet order 208 of 2026, the reference has no festival dates after 2023
+
+# NI
+NI | pack | 2027..2040 | Natalicio de Rubén Darío | the Asamblea Nacional declared 18 January a national holiday on 18 January 2026 (Ley 1272); the reference predates the law
+NI | pack | 2026..2040 | Día Nacional de la Reconciliación y la Paz | the Asamblea Nacional declared 2 February a national holiday on 18 January 2026 (Ley 1272); the reference predates the law
+NI | pack | 2026..2040 | Muerte del General Augusto C. Sandino | the Asamblea Nacional declared 21 February a national holiday on 18 January 2026 (Ley 1272); the reference predates the law
+NI | pack | 2026..2040 | Muerte del Comandante Carlos Fonseca Amador | the Asamblea Nacional declared 8 November a national holiday on 18 January 2026 (Ley 1272); the reference predates the law
+
+# NL
+NL | pack | 2001..2039 | Bevrijdingsdag | Article 3(1) of the Algemene termijnenwet names 5 May a holiday every year; the reference lists it only every fifth year, when most collective agreements give the day off
+NL | reference | 2000..2040 | Good Friday | Article 3(2) of the Algemene termijnenwet only equates Good Friday with a holiday for legal deadlines and most people work, so the pack has it as an OBSERVANCE
+
+# PA
+PA | reference | 2002..2003 | Colon Day | Ley 55 of 2001 art. 3 (Gaceta Oficial 24431) put 5 November into art. 46 from 1 November 2004; until then Ley 51 of 1999 art. 3 made it a holiday in Colón province only
+PA | pack | 2004..2009 | Toma de posesión | art. 46 of the Código de Trabajo lists the day the elected president takes office; the reference has it only from 2014 and misses 1 September 2004 and 1 July 2009
+PA | pack | 2029..2039 | Toma de posesión | art. 46 of the Código de Trabajo lists the day the elected president takes office, 1 July every five years; the reference stops at 2024
+
+# PE
+PE | reference | 2000..2040 | Easter Sunday | article 6 of Decreto Legislativo 713 lists Jueves Santo and Viernes Santo only; Easter Sunday is not a holiday of the law or of the gob.pe lists
+
+# PY
+PY | reference | 2000..2040 | Easter Sunday | Ley 8/1990 and Ley 7544/2025 list only Holy Thursday and Good Friday, Easter Sunday is an ordinary Sunday
+PY | reference | 2007 | 01-29 | an asueto for public servants for the dengue clean-up day (PAHO report of 29 January 2007), not a national holiday
+PY | reference | 2009 | 09-10 | an asueto for public institutions after the World Cup qualification, not a national holiday; courts and Congress worked
+PY | reference | 2010 | 06-14 | a half-day asueto for state employees for the Paraguay v Italy match, not a national holiday
+PY | reference | 2011 | 04-19 | Ley 4311/2011 art. 7 set an asueto nacional for the dengue campaign, not a feriado; the courts worked until 12:30
+PY | reference | 2013 | 08-14 | unverified: the reference claims a public holiday on the eve of the Cartes inauguration; no law or decree found, the inauguration was on 15 August
+PY | reference | 2017 | 08-14 | Decreto 6382 of November 2016 cancelled the move of 15 August 2017 that Decreto 6292 had ordered; the holiday stayed on 15 August
+PY | pack | 2017 | 08-15 | Decreto 6382 of November 2016 cancelled the move to 14 August 2017, the reference still applies it
+PY | pack | 2022 | 05-02 | Decreto 6979/2022 moved Workers' Day from Sunday 1 May to Monday 2 May for everyone (Corte Suprema Acordada 1637); the reference has it as a public sector day only
+PY | reference | 2022 | 05-01 | Decreto 6979/2022 moved the holiday to Monday 2 May 2022
+PY | pack | 2025 | 09-05 | one-off national holiday, Decreto 4522/2025 after the World Cup qualification; missing from the reference
+PY | pack | 2025 | 12-26 | one-off national holiday, Decreto 5040/2025 under Ley 7544/2025 art. 4; missing from the reference
+PY | pack | 2026 | 03-02 | the executive moved Heroes' Day from Sunday 1 March to Monday 2 March 2026 by decree; the reference keeps 1 March
+PY | reference | 2026 | 03-01 | moved by decree to Monday 2 March 2026
+PY | pack | 2026 | 06-30 | one-off national holiday decreed after the World Cup win over Germany, Ley 7544/2025 art. 4; missing from the reference
+PY | pack | 2026 | 09-28 | Decreto 6601/2026 moved Boquerón from Tuesday 29 to Monday 28 September 2026; the reference keeps the 29th
+PY | reference | 2026 | 09-29 | moved to Monday 28 September 2026 by Decreto 6601/2026
+PY | pack | 2026 | 12-07 | one-off national holiday, Decreto 7285/2026 for the eve of Caacupé; missing from the reference
+
+# SR
+SR | pack | 2011..2021 | Chinees Nieuwjaar | a day off by council of ministers decision in 2011 and every year from 2014 (Binnenlandse Zaken notices reported by Starnieuws and Waterkant); the reference starts it in 2022, after S.B. 2021 no. 27 wrote it into the decree
+SR | pack | 2011 | Dag der Marrons | Binnenlandse Zaken press release of 3 October 2011: 10 October 2011 was a national day off by state decree of 21 February 2011; the reference starts it in 2012
+SR | pack | 2011 | Dag van Bevrijding | 25 February was a day off again from 2011 by council of ministers decision, a year before S.B. 2012 no. 21; the reference starts it in 2012
+SR | pack | 2010..2011 | Divali | a day off from 5 November 2010 by presidential decision, confirmed for 26 October 2011 by Binnenlandse Zaken; the reference starts it in 2012 with S.B. 2012 no. 21
+SR | pack | 2010..2011 | Ied Ul Adha | a day off from 16 November 2010 by government decision, and on 7 November 2011; the reference starts it in 2012 with S.B. 2012 no. 21
+SR | pack | 2013 | Divali | Divali 2013 was kept on Sunday 3 November (Waterkant, 3 November 2013); the reference has 2 November
+SR | reference | 2013 | Diwali | Divali 2013 was kept on Sunday 3 November (Waterkant, 3 November 2013); the reference has 2 November
+SR | pack | 2025 | 06-20 | one-off national day off of 20 June 2025 by Binnenlandse Zaken notice, missing from the reference
+SR | pack | 2017..2021 | Holi-dag | the day off was Monday 13 March 2017, Tuesday 10 March 2020 and Monday 29 March 2021 per the Surinamese press; the reference is a day earlier
+SR | reference | 2017..2021 | Holi | the day off was Monday 13 March 2017, Tuesday 10 March 2020 and Monday 29 March 2021 per the Surinamese press; the reference is a day earlier
+SR | pack | 2014 | Ied Ul Adha | unverified: the press points to Saturday 4 October 2014 (national prayer with the minister) but no notice was found, so the pack keeps its tabular date; the reference claims 5 October
+SR | reference | 2014 | Eid al-Adha | unverified: the press points to Saturday 4 October 2014 (national prayer with the minister) but no notice was found, so the pack keeps its tabular date; the reference claims 5 October
+SR | pack | 2016..2025 | Ied Ul Adha | Binnenlandse Zaken set 12 September 2016, 22 August 2018 and 6 June 2025, and the national prayer of 2017 was on 1 September; the reference is a day off in those years
+SR | reference | 2016..2025 | Eid al-Adha | Binnenlandse Zaken set 12 September 2016, 22 August 2018 and 6 June 2025, and the national prayer of 2017 was on 1 September; the reference is a day off in those years
+SR | pack | 2012..2023 | Ied Ul Fitre | Binnenlandse Zaken set 20 August 2012, 28 July 2014, 17 July 2015, 6 July 2016, 25 May 2020 and 21 April 2023 (Starnieuws, Waterkant); the reference follows the day other groups celebrated
+SR | reference | 2012..2023 | Eid al-Fitr | Binnenlandse Zaken set 20 August 2012, 28 July 2014, 17 July 2015, 6 July 2016, 25 May 2020 and 21 April 2023 (Starnieuws, Waterkant); the reference follows the day other groups celebrated
+SR | pack | 2033..2040 | Ied Ul | not announced yet: both sides estimate the lunar date and the two tables differ by a day
+SR | reference | 2033..2040 | Eid al- | not announced yet: both sides estimate the lunar date and the two tables differ by a day
+SR | reference | 2027..2040 | Chinese New Year | set each year by notice, and the pack has no Chinese lunisolar rule to project it, #79
+SR | reference | 2027..2040 | Diwali | set each year by notice, and the pack has no Hindu lunisolar rule to project it, #79
+SR | reference | 2027..2035 | Holi | set each year by notice, and the pack has no Hindu lunisolar rule to project it, #79
+SR | reference | 2001..2011 | Holi | Holi-dag was a day off under the 1971 decree but the yearly notices before 2012 were not found, and the pack has no Hindu lunisolar rule to compute it, #79
+
+# SV
+SV | pack | 2000..2015 | Día de la Madre | unverified: the reference starts 10 May as a national holiday in 2016, the older text of article 190 of the Código de Trabajo does not list it, but the reforming decree and its year could not be found in an official source
+
+# UY
+UY | pack | 2025..2040 | Transmisión del mando | Ley 7.556 and Decreto 120/985 art. 2 make every 1 March of a presidential handover a paid holiday; the reference list of handovers stops at 2020
+
+# VE
+VE | pack | 2026 | 03-18 | one-off day declared non-working for the whole country in 2026, which the reference does not carry
+VE | reference | 2000..2012 | Carnival | Carnival Monday and Tuesday became holidays with article 184 of the LOTTT of 7 May 2012; article 212 of the 1997 Ley Orgánica del Trabajo did not list them
+VE | reference | 2000..2011 | Christmas Eve | 24 December became a holiday with article 184 of the LOTTT of 7 May 2012; article 212 of the 1997 Ley Orgánica del Trabajo did not list it
+VE | reference | 2000..2011 | New Year's Eve | 31 December became a holiday with article 184 of the LOTTT of 7 May 2012; article 212 of the 1997 Ley Orgánica del Trabajo did not list it
+VE | reference | 2009 | 02-02 | unverified: the reference lists a one-off holiday for the 10th anniversary of the Bolivarian Revolution; the press reports the declaration, the decree and its scope were not found
+VE | reference | 2010 | National Holidays | unverified: the reference lists 29 to 31 March 2010, days off declared to save electricity; the decree was not found and the press does not say if the private sector was covered
+VE | reference | 2013 | 12-08 | unverified: Decreto 541 (Gaceta Oficial 40.286) made 8 December a commemorative day; no source found says it was non-working, and it fell on a Sunday
+VE | reference | 2014 | National Holidays | unverified: the reference lists 27 and 28 February 2014, announced as non-working for the 25 years of the Caracazo; the decree and its scope were not found
+VE | reference | 2016 | National Holidays | public sector only: the Fridays from 8 April under Decreto 2.294, and 18 April under Decreto 2.300 for the public administration and schools
+VE | reference | 2017 | National Holidays | 10 to 12 April 2017 were declared days off for the public administration only
+VE | reference | 2019 | National Holidays | unverified: 11, 12 and 26 March 2019 were suspensions of work announced during the national blackouts; no decree in the Gaceta Oficial declaring them holidays was found
+VE | reference | 2024..2040 | Family Day | unverified: the President announced on 15 May 2024 that 15 May would be a national holiday; no decree in the Gaceta Oficial was found and the 2026 holiday lists do not carry it

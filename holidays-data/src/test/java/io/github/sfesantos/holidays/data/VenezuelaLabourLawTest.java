@@ -21,6 +21,10 @@ import org.junit.jupiter.api.Test;
  * country: 19 and 20 October 2025 (Decreto 5.170, Gaceta Oficial
  * Extraordinario 6.933) and 18 March 2026. The bank holidays of the
  * Sudeban calendar are not part of the pack.
+ *
+ * <p>Before the 2012 law, article 212 of the Ley Orgánica del Trabajo
+ * (Gaceta Oficial Extraordinario 5.152 of 1997) had neither Carnival nor
+ * 24 and 31 December.
  */
 class VenezuelaLabourLawTest {
 
@@ -65,5 +69,43 @@ class VenezuelaLabourLawTest {
 
         assertFalse(venezuela.isHoliday(d(2026, 1, 12)));
         assertFalse(venezuela.isHoliday(d(2026, 6, 29)));
+    }
+
+    // Article 212 of the 1997 law against article 184 of the law of 7 May 2012, which came after that year's Carnival.
+    @Test
+    void carnivalAndTheDecemberEvesStartWithThe2012Law() {
+        var venezuela = Observed.calendar("VE");
+
+        assertFalse(venezuela.isHoliday(d(2011, 12, 24)));
+        assertFalse(venezuela.isHoliday(d(2011, 12, 31)));
+        assertTrue(venezuela.isHoliday(d(2012, 12, 24)));
+        assertTrue(venezuela.isHoliday(d(2012, 12, 31)));
+        assertFalse(venezuela.isHoliday(d(2012, 2, 20)));
+        assertFalse(venezuela.isHoliday(d(2012, 2, 21)));
+        assertTrue(venezuela.isHoliday(d(2013, 2, 11)));
+        assertTrue(venezuela.isHoliday(d(2013, 2, 12)));
+    }
+
+    // Decreto 2.276 (Gaceta Oficial 40.868), Decreto 3.583 (Extraordinario 6.395) and Decreto 3.773 (Gaceta Oficial 41.594).
+    @Test
+    void daysDecreedHolidaysForTheWholeCountry() {
+        var venezuela = Observed.calendar("VE");
+
+        assertTrue(venezuela.isHoliday(d(2016, 3, 21)));
+        assertTrue(venezuela.isHoliday(d(2016, 3, 22)));
+        assertTrue(venezuela.isHoliday(d(2016, 3, 23)));
+        assertTrue(venezuela.isHoliday(d(2018, 8, 20)));
+        assertTrue(venezuela.isHoliday(d(2019, 2, 28)));
+        assertTrue(venezuela.isHoliday(d(2019, 3, 1)));
+    }
+
+    // Decreto 2.294 and Decreto 2.300 of 2016 and the Holy Week decree of 2017 covered the public sector only.
+    @Test
+    void publicSectorDaysOffAreNotHolidays() {
+        var venezuela = Observed.calendar("VE");
+
+        assertTrue(venezuela.isBusinessDay(d(2016, 4, 8)));
+        assertTrue(venezuela.isBusinessDay(d(2016, 4, 18)));
+        assertTrue(venezuela.isBusinessDay(d(2017, 4, 10)));
     }
 }

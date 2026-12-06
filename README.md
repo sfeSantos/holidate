@@ -580,7 +580,23 @@ packs ship:
 | `VE` | Venezuela | `VE` | LOTTT art. 184, Ley de Fiestas Nacionales |
 
 Each pack is pinned by one test per year and per official source for 2025,
-2026 and 2027; updating a pack is editing the file and running the tests. The
+2026 and 2027; updating a pack is editing the file and running the tests.
+Three years cannot show a wrong `from` year or an observance that only acts
+on one weekday, so `ReferenceCrossCheckTest` also compares every country
+level layer with the dates [python-holidays](https://github.com/vacanza/holidays)
+gives for 2000 to 2040. The official sources stay the authority: a difference
+is either fixed in the pack or listed with its reason in
+`holidays-data/src/test/resources/reference/known-disagreements.txt`, and an
+entry that no longer explains anything fails the test. The reference dates
+are CSV files next to that list, so the build needs no network. A new pack is
+picked up from the provider; regenerate its file with:
+
+```
+pip install -r holidays-data/src/test/python/requirements.txt
+python3 holidays-data/src/test/python/export_reference.py
+```
+
+The
 same layers are available as Java constants for calendars built in code, read
 from the pack rather than duplicated:
 

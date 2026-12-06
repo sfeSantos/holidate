@@ -18,9 +18,9 @@ import org.junit.jupiter.api.Test;
  * extra holidays are those of Decreto Supremo 5438 (7 August 2025), 5506 (26
  * December 2025), 5510 (2 January 2026) and 5521 (5 June and 7 August 2026).
  *
- * <p>22 January, Día de la Creación del Estado Plurinacional de Bolivia,
- * stays on its date from 2027. Decreto Supremo 5521 moved it to Friday 23
- * January for 2026 only, so 2025 and 2026 are dated one-offs.
+ * <p>22 January, Día de la Creación del Estado Plurinacional de Bolivia, is
+ * a holiday from 2010 (Decreto Supremo 405). Decreto Supremo 5521 moved it to
+ * Friday 23 January for 2026 only, so 2026 is a dated one-off.
  */
 class BoliviaHolidaysTest {
 
@@ -87,5 +87,39 @@ class BoliviaHolidaysTest {
         assertFalse(bolivia.isBusinessDay(d(2026, 8, 7)));
         assertFalse(bolivia.isHoliday(d(2027, 8, 7)));
         assertFalse(bolivia.isHoliday(d(2026, 12, 26)));
+    }
+
+    // Decreto Supremo 405 of 20 January 2010
+    @Test
+    void plurinationalStateDayStartsIn2010() {
+        var bolivia = Observed.calendar("BO");
+
+        assertFalse(bolivia.isHoliday(d(2009, 1, 22)));
+        assertTrue(bolivia.isHoliday(d(2010, 1, 22)));
+        assertTrue(bolivia.isHoliday(d(2024, 1, 22)));
+        assertEquals(d(2023, 1, 22), bolivia.holidayOn(d(2023, 1, 23)).orElseThrow().original());
+    }
+
+    // Decreto Supremo 173 of 17 June 2009
+    @Test
+    void andeanNewYearStartsIn2009() {
+        var bolivia = Observed.calendar("BO");
+
+        assertFalse(bolivia.isHoliday(d(2008, 6, 21)));
+        assertTrue(bolivia.isHoliday(d(2010, 6, 21)));
+        assertTrue(bolivia.isHoliday(d(2009, 6, 22)));
+    }
+
+    // Decreto Supremo 1210 of 27 April 2012: the Monday before a Tuesday 1 May, the Friday after a Thursday one
+    @Test
+    void labourDayHadAnExtraDayIn2012And2014() {
+        var bolivia = Observed.calendar("BO");
+
+        assertTrue(bolivia.isHoliday(d(2012, 4, 30)));
+        assertTrue(bolivia.isHoliday(d(2012, 5, 1)));
+        assertTrue(bolivia.isHoliday(d(2014, 5, 1)));
+        assertTrue(bolivia.isHoliday(d(2014, 5, 2)));
+        assertFalse(bolivia.isHoliday(d(2013, 4, 30)));
+        assertFalse(bolivia.isHoliday(d(2025, 5, 2)));
     }
 }

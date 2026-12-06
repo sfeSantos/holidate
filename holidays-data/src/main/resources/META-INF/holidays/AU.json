@@ -9,6 +9,7 @@
         { "name": "Good Friday",    "rule": { "easter": -2 } },
         { "name": "Easter Monday",  "rule": { "easter": 1 } },
         { "name": "Anzac Day",      "rule": { "fixed": "04-25" } },
+        { "name": "National Day of Mourning for Queen Elizabeth II", "rule": { "date": "2022-09-22" } },
         { "name": "Christmas Day",  "rule": { "fixed": "12-25" }, "observance": "WEEKEND_ADDS_MONDAY" },
         { "name": "Boxing Day",     "rule": { "fixed": "12-26" }, "observance": "WEEKEND_ADDS_MONDAY" }
       ]

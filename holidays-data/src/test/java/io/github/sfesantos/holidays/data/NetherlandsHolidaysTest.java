@@ -17,9 +17,10 @@ import io.github.sfesantos.holidays.HolidayType;
  * and 2027 ("Wanneer zijn de officiële feestdagen in Nederland?"), backed by
  * Article 3 of the Algemene termijnenwet; 2025 is derived from the same
  * rules. Koningsdag is 27 April, or Saturday 26 April when the 27th is a
- * Sunday, as in 2025. The JSON format has no rule for that, so the pack has
- * a one-off for 2025 and a fixed 27 April from 2026, which is a day late in
- * 2031 and 2036. Goede Vrijdag is only equated with a holiday by Article
+ * Sunday, as in 2025; until 2013 it was Koninginnedag on 30 April, or
+ * Saturday 29 April. The JSON format has no rule for that, so the pack
+ * lists the Saturday years from 1980 up to 2042 and is a day late in 2053.
+ * Goede Vrijdag is only equated with a holiday by Article
  * 3(2) and is a normal working day for most people, so it is an
  * {@code OBSERVANCE}. Bevrijdingsdag is named in Article 3(1) and is kept
  * {@code PUBLIC}, although whether it is a day off depends on the contract.
@@ -70,5 +71,24 @@ class NetherlandsHolidaysTest {
         assertEquals(DayOfWeek.MONDAY, d(2026, 4, 27).getDayOfWeek());
         assertEquals("Koningsdag", netherlands.holidayOn(d(2026, 4, 27)).orElseThrow().name());
         assertFalse(netherlands.isBusinessDay(d(2026, 4, 27)));
+    }
+
+    // Rijksoverheid: a Koningsdag on a Sunday is held on the Saturday; 30 April until 2013
+    @Test
+    void koningsdagWas30AprilUntil2013AndNeverFallsOnASunday() {
+        var netherlands = Observed.calendar("NL");
+
+        assertTrue(netherlands.isHoliday(d(2013, 4, 30)));
+        assertFalse(netherlands.isHoliday(d(2013, 4, 27)));
+        assertEquals(DayOfWeek.SUNDAY, d(2006, 4, 30).getDayOfWeek());
+        assertTrue(netherlands.isHoliday(d(2006, 4, 29)));
+        assertFalse(netherlands.isHoliday(d(2006, 4, 30)));
+        assertTrue(netherlands.isHoliday(d(2000, 4, 29)));
+        assertEquals("Koningsdag", netherlands.holidayOn(d(2014, 4, 26)).orElseThrow().name());
+        assertFalse(netherlands.isHoliday(d(2014, 4, 30)));
+        assertTrue(netherlands.isHoliday(d(2015, 4, 27)));
+        assertTrue(netherlands.isHoliday(d(2031, 4, 26)));
+        assertFalse(netherlands.isHoliday(d(2031, 4, 27)));
+        assertTrue(netherlands.isHoliday(d(2036, 4, 26)));
     }
 }
