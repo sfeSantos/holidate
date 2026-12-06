@@ -18,14 +18,6 @@ AR | reference | 2018..2019 | Bridge Public Holiday | Decreto 923/2017 set the 2
 AR | reference | 2025..2026 | Bridge Public Holiday | the 2025 and 2026 tourism days are días no laborables, not feriados, in the official calendar; OBSERVANCE in the pack
 AR | reference | 2025 | 10-12 | the official 2025 calendar moved the Sunday 12 October feriado to Friday 10 October; the reference keeps it on the Sunday
 AR | pack | 2025 | 10-10 | the official 2025 calendar moved the Sunday 12 October feriado to Friday 10 October; the reference keeps it on the Sunday
-AR | pack | 2028..2040 | Güemes | Ley 27.399 art. 6 leaves a feriado trasladable alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
-AR | reference | 2028..2040 | Güemes | 17 June on a Saturday or Sunday stays, and on a Friday the reference keeps it as the 2022 calendar did, where the pack rule lands on Belgrano's 20 June: needs a weekday table observance, #76
-AR | pack | 2030..2036 | San Martín | Ley 27.399 art. 6 leaves 17 August alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
-AR | reference | 2030..2036 | San Martín | Ley 27.399 art. 6 leaves 17 August alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
-AR | pack | 2030..2036 | Diversidad Cultural | Ley 27.399 art. 6 leaves 12 October alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
-AR | reference | 2030..2036 | Cultural Diversity | Ley 27.399 art. 6 leaves 12 October alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
-AR | pack | 2032..2039 | Soberanía | Ley 27.399 art. 6 leaves 20 November alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
-AR | reference | 2032..2039 | Sovereignty | Ley 27.399 art. 6 leaves 20 November alone on Saturday and Sunday, the pack rule moves it to Monday: needs a weekday table observance, #76
 
 # AU
 AU | pack | 2000..2040 | New Year's Day | the reference lists no substitute days at country level; every state and territory adds or moves to the Monday by statute, state history in #84

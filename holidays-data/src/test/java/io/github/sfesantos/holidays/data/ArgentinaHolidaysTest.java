@@ -20,12 +20,14 @@ import io.github.sfesantos.holidays.HolidayType;
  * non-working days at the employer's choice, kept as {@code OBSERVANCE}. 9
  * November 2026 is the national holiday of Decreto 1103/2026.
  *
- * <p>Article 6 moves a "feriado trasladable" to a Monday from Tuesday to
- * Friday and leaves it alone at the weekend, which no rule gives. The pack
- * uses the Monday of a seven-day window and pins the years that rule gets
- * wrong as dated one-offs: 17 August and 12 October in 2025, 20 November in
- * 2025 to 2027. The lists below are the official ones without the days that
- * bind one religious community only.
+ * <p>Article 6 moves a "feriado trasladable" to the Monday before from
+ * Tuesday or Wednesday and to the Monday after from Thursday or Friday, and
+ * leaves it alone at the weekend. The pack writes that as a table of moves by
+ * weekday. Güemes has no move for Friday: the Monday after 17 June is always
+ * Belgrano's 20 June, and the 2022 calendar kept the Friday. 12 October 2025,
+ * a Sunday the government moved to Friday 10, is the one dated entry. The
+ * lists below are the official ones without the days that bind one religious
+ * community only.
  *
  * <p>The years before 2025 follow the laws of their time: Ley 23.555,
  * Ley 24.445 and Ley 26.416 until 2010, Decreto 1584/2010 from 2011 to 2016,
@@ -74,7 +76,7 @@ class ArgentinaHolidaysTest {
     }
 
     @Test
-    void sanMartinIsPinnedIn2025AndFollowsTheRuleFrom2026() {
+    void sanMartinStaysAtTheWeekendAndMovesToAMondayMidweek() {
         var argentina = Observed.calendar("AR");
 
         assertTrue(argentina.isHoliday(d(2025, 8, 17)));
@@ -83,6 +85,34 @@ class ArgentinaHolidaysTest {
         assertFalse(argentina.isBusinessDay(d(2027, 8, 16)));
         assertFalse(argentina.isHoliday(d(2027, 8, 17)));
         assertFalse(argentina.isBusinessDay(d(2028, 8, 21)));
+    }
+
+    @Test
+    void aMovedHolidayKeepsTheDateOfTheLaw() {
+        var argentina = Observed.calendar("AR");
+        var guemes = argentina.holidayOn(d(2026, 6, 15)).orElseThrow();
+        var sovereignty = argentina.holidayOn(d(2026, 11, 23)).orElseThrow();
+
+        assertEquals(d(2026, 6, 17), guemes.original());
+        assertEquals(d(2026, 11, 20), sovereignty.original());
+        assertTrue(sovereignty.isMoved());
+        assertFalse(argentina.holidayOn(d(2027, 11, 20)).orElseThrow().isMoved());
+    }
+
+    // a weekend date stays; Güemes on a Friday stays next to Belgrano's 20 June, as in 2022
+    @Test
+    void theTableHoldsPastTheYearsTheCalendarIsPublishedFor() {
+        var argentina = Observed.calendar("AR");
+
+        assertTrue(argentina.isHoliday(d(2028, 6, 17)));
+        assertTrue(argentina.isBusinessDay(d(2028, 6, 19)));
+        assertTrue(argentina.isHoliday(d(2030, 10, 12)));
+        assertTrue(argentina.isBusinessDay(d(2030, 10, 14)));
+        assertTrue(argentina.isHoliday(d(2033, 6, 17)));
+        assertTrue(argentina.isHoliday(d(2033, 6, 20)));
+        assertTrue(argentina.isHoliday(d(2033, 11, 20)));
+        assertTrue(argentina.isBusinessDay(d(2033, 11, 21)));
+        assertTrue(argentina.isHoliday(d(2045, 10, 16)));
     }
 
     @Test
